@@ -1,4 +1,4 @@
-import { Navbar, Hero, About, Skills, Experience, Projects, Contact, Footer } from './components/Sections'
+import { Navbar, Hero, About, Work, Skills, Experience, Contact, Footer } from './components/Sections'
 import { useLenis } from './hooks/useLenis'
 
 export default function App() {
@@ -9,9 +9,9 @@ export default function App() {
       <main>
         <Hero />
         <About />
+        <Work />
         <Skills />
         <Experience />
-        <Projects />
         <Contact />
       </main>
       <Footer />
