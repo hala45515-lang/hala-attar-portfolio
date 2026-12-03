@@ -108,7 +108,7 @@ export function Hero() {
           <div className="arch">
             <div className="ring" />
             <motion.div className="arch-in" animate={{ y: [0, -10, 0] }} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}>
-              <img src={heroPortrait} alt="Portrait of a woman in a burgundy hijab" />
+              <img src={heroPortrait} alt="Woman in a hijab seen from behind" />
               <span className="arch-tag">Full-Stack Developer</span>
             </motion.div>
           </div>
