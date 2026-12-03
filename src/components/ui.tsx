@@ -17,15 +17,14 @@ export function Reveal({ children, delay = 0, y = 36, className, x = 0 }: { chil
   )
 }
 
-export function Heading({ eyebrow, title, script }: { eyebrow: string; title: ReactNode; script?: string }) {
+export function Heading({ num, eyebrow, title, script }: { num: string; eyebrow: string; title: ReactNode; script?: string }) {
   return (
     <Reveal className="heading">
-      <span className="eyebrow">{eyebrow}</span>
+      <span className="eyebrow"><em>{num}</em><i />{eyebrow}</span>
       <h2>
         {title}
-        {script && <span className="script"> {script}</span>}
+        {script && <> <span className="ital">{script}</span></>}
       </h2>
-      <motion.span className="heading-line" initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.9, delay: 0.2, ease }} />
     </Reveal>
   )
 }
@@ -46,7 +45,7 @@ export function Counter({ to, suffix = '' }: { to: number; suffix?: string }) {
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
   }, [inView, to])
-  return <span ref={ref}>{v}{suffix}</span>
+  return <span ref={ref}>{v}{suffix && <i className="sfx">{suffix}</i>}</span>
 }
 
 export function Tilt({ children, className }: { children: ReactNode; className?: string }) {
