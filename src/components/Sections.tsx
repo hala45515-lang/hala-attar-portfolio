@@ -129,6 +129,13 @@ export function Hero() {
   )
 }
 
+const STAT_ICONS = [
+  <><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" /></>,
+  <><path d="M12 3 3 8l9 5 9-5-9-5Z" /><path d="m3 13 9 5 9-5" /></>,
+  <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z" /></>,
+  <><path d="m16 18 6-6-6-6M8 6l-6 6 6 6" /></>,
+]
+
 export function About() {
   return (
     <section className="section light" id="about">
@@ -158,6 +165,11 @@ export function About() {
         <div className="stats">
           {C.stats.map((s, i) => (
             <Reveal key={s.label} delay={i * 0.1} className="stat">
+              <div className="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  {STAT_ICONS[i % STAT_ICONS.length]}
+                </svg>
+              </div>
               <b><Counter to={s.value} suffix={s.suffix} /></b>
               <span>{s.label}</span>
             </Reveal>
