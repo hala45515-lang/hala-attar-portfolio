@@ -55,6 +55,13 @@ export const skillGroups = [
   },
 ]
 
+export const stackRow = [
+  { label: 'Frontend', items: 'React · Next.js · TypeScript' },
+  { label: 'Backend', items: 'Node.js · Express · JWT' },
+  { label: 'Database', items: 'MongoDB · Firebase' },
+  { label: 'Delivered on', items: 'Vercel · Hostinger VPS' },
+]
+
 export const marquee = ['React', 'Next.js', 'TypeScript', 'Node.js', 'Express', 'MongoDB', 'Tailwind CSS', 'Framer Motion', 'Firebase', 'Vercel', 'Hostinger VPS', 'JWT']
 
 export const languages = [

@@ -1,6 +1,7 @@
 import { motion, useScroll, useTransform, useSpring, AnimatePresence } from 'framer-motion'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Logo } from './Logo'
+import heroPortrait from '../assets/images/hero-portrait.jpg'
 import { PosMock } from './PosMock'
 import { Reveal, Heading, Counter, Tilt, ArrowIcon } from './ui'
 import { sendContactEmail } from '../lib/emailjs'
@@ -30,8 +31,8 @@ export function Navbar() {
       <motion.div className="progress" style={{ scaleX: w }} />
       <motion.header className={'nav' + (scrolled ? ' scrolled' : '')} initial={{ y: -80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.8, delay: 0.2 }}>
         <a href="#top" className="nav-logo" aria-label="Home">
-          <Logo size={40} />
-          <span>Hala Attar</span>
+          <Logo size={38} />
+          <span className="brand"><b>Hala Attar</b><small>Full-Stack Developer</small></span>
         </a>
         <nav className={'nav-links' + (open ? ' open' : '')}>
           {sections.map(([id, label]) => (
@@ -107,9 +108,8 @@ export function Hero() {
           <div className="arch">
             <div className="ring" />
             <motion.div className="arch-in" animate={{ y: [0, -10, 0] }} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}>
-              <Logo size={150} plain />
-              <span className="arch-name">Hala Attar</span>
-              <span className="arch-sub">Full-Stack Developer</span>
+              <img src={heroPortrait} alt="Portrait of a woman in a burgundy hijab" />
+              <span className="arch-tag">Full-Stack Developer</span>
             </motion.div>
           </div>
           {chips.map((c, i) => (
@@ -117,11 +117,14 @@ export function Hero() {
           ))}
         </motion.div>
       </motion.div>
-      <div className="marquee" aria-hidden>
-        <div className="marquee-track">
-          {[...C.marquee, ...C.marquee, ...C.marquee].map((m, i) => (<span key={i}>{m} <b>✦</b></span>))}
-        </div>
-      </div>
+      <motion.div className="stack-row" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.6, duration: 0.9 }}>
+        {C.stackRow.map((g) => (
+          <div key={g.label}>
+            <small>{g.label}</small>
+            <b>{g.items}</b>
+          </div>
+        ))}
+      </motion.div>
     </section>
   )
 }
