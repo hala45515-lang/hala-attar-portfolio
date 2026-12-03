@@ -66,7 +66,7 @@ export const marquee = ['React', 'Next.js', 'TypeScript', 'Node.js', 'Express', 
 
 export const languages = [
   { name: 'Arabic', level: 'Native', pct: 100 },
-  { name: 'Turkish', level: 'C1 · TÖMER', pct: 88 },
+  { name: 'Turkish', level: 'Native', pct: 100 },
   { name: 'English', level: 'B1', pct: 55 },
 ]
 
