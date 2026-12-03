@@ -229,3 +229,9 @@ button.btn{border:0}button.btn:disabled{opacity:.6}
 .heading{margin-bottom:46px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.feature>*,.about-grid>*,.contact-grid>*,.hero-grid>*{min-width:0}
+.plate{max-width:100%}
+.pos-main{min-width:0}
+.pos-kpis,.pos-row{min-width:0}
+.pos-kpis>*,.pos-row>*{min-width:0}
+@media(max-width:620px){.pos-row{grid-template-columns:1fr}.pos-tabs{max-width:100%;overflow:hidden}.pos-tabs span{padding:4px 7px}}
