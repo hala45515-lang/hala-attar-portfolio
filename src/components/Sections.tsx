@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
+import { motion, useScroll, useTransform, AnimatePresence, type MotionValue } from 'framer-motion'
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import heroPortrait from '../assets/images/hero-portrait.jpg'
 import { PosMock } from './PosMock'
@@ -286,38 +286,64 @@ const Star = () => (<svg viewBox="0 0 100 100" fill="none" stroke="currentColor"
 const Cube = () => (<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M50 10 86 30V70L50 90 14 70V30Z" /><path d="M50 50 86 30M50 50 14 30M50 50V90" /><circle cx="50" cy="10" r="3" fill="currentColor" /><circle cx="86" cy="30" r="3" fill="currentColor" /><circle cx="86" cy="70" r="3" fill="currentColor" /><circle cx="50" cy="90" r="3" fill="currentColor" /><circle cx="14" cy="70" r="3" fill="currentColor" /><circle cx="14" cy="30" r="3" fill="currentColor" /></svg>)
 const Diamonds = () => (<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M50 6 94 50 50 94 6 50Z" /><path d="M50 24 76 50 50 76 24 50Z" /><path d="M50 40 60 50 50 60 40 50Z" fill="currentColor" /></svg>)
 
+function useMobile(bp = 900) {
+  const [m, setM] = useState(typeof window !== 'undefined' && window.innerWidth <= bp)
+  useEffect(() => {
+    const f = () => setM(window.innerWidth <= bp)
+    window.addEventListener('resize', f)
+    return () => window.removeEventListener('resize', f)
+  }, [bp])
+  return m
+}
+
+const skillCards = [
+  { t: 'FRONTEND', bg: 'lilac', ic: <Star />, sections: [{ h: '', items: C.skillGroups[0].items }] },
+  { t: 'BACKEND', bg: 'blush', ic: <Cube />, sections: [{ h: '', items: C.skillGroups[1].items }] },
+  { t: 'DATA, CLOUD & TOOLS', bg: 'butter', ic: <Diamonds />, sections: [2, 3, 4].map((k) => ({ h: C.skillGroups[k].title, items: C.skillGroups[k].items })) },
+]
+
+function PlayCard({ c, i, p, m }: { c: (typeof skillCards)[number]; i: number; p: MotionValue<number>; m: boolean }) {
+  const d = i - 1
+  const gx = m ? 0 : 330
+  const gy = m ? 236 : 0
+  const x = useTransform(p, [0, 0.22, 0.6, 1], [0, d * gx * 0.8, d * gx, d * gx])
+  const y = useTransform(p, [0, 0.22, 0.6, 1], [0, d * gy * 0.85 + (d === 0 ? -8 : 10), d * gy, d * gy + (m ? 0 : [12, -8, 16][i])])
+  const rz = useTransform(p, [0, 0.22, 0.6, 1], [[-2, 1, 3][i], d * 7, [-2, 0, 3][i], [-3, 0, 4][i]])
+  const ry = useTransform(p, [0, 0.22, 0.6, 1], [0, m ? 0 : -d * 24, 180, 180])
+  const rx = useTransform(p, [0, 0.22, 0.6], [0, m ? -d * 14 : 0, 0])
+  const sc = useTransform(p, [0, 0.22, 1], [0.96, 1, 1])
+  return (
+    <motion.div className={'pc ' + c.bg} style={{ x, y, rotateZ: rz, rotateY: ry, rotateX: rx, scale: sc, zIndex: 3 - i }}>
+      <div className="pc-front">
+        <span className="pc-corner tl">{c.ic}</span>
+        <span className="pc-corner br">{c.ic}</span>
+        <span className="pc-dots l"><i /><i /><i /></span>
+        <span className="pc-dots r"><i /><i /><i /></span>
+        <div className="pc-ic">{c.ic}</div>
+      </div>
+      <div className="pc-back">
+        <h3>{c.t}</h3>
+        {c.sections.map((sec) => (
+          <div key={sec.h || c.t} className="pc-sec">
+            {sec.h && <small className="mono">{sec.h.toUpperCase()}</small>}
+            <ul>{sec.items.map((it) => <li key={it}>{it}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </motion.div>
+  )
+}
+
 export function Skills() {
   const ref = useRef<HTMLElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'center center'] })
-  const r1 = useTransform(scrollYProgress, [0, 1], [-24, -8])
-  const r3 = useTransform(scrollYProgress, [0, 1], [24, 8])
-  const y2 = useTransform(scrollYProgress, [0, 1], [90, 0])
-  const cards = [
-    { t: 'FRONTEND', n: C.skillGroups[0].items.length, ic: <Star />, bg: 'lilac', r: r1, y: undefined },
-    { t: 'BACKEND', n: C.skillGroups[1].items.length, ic: <Cube />, bg: 'blush', r: undefined, y: y2 },
-    { t: 'DATA & CLOUD', n: C.skillGroups[2].items.length + C.skillGroups[3].items.length, ic: <Diamonds />, bg: 'butter', r: r3, y: undefined },
-  ]
+  const m = useMobile()
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
   return (
-    <section className="sec skills" id="skills" ref={ref}>
-      <div className="wrap">
-        <p className="mono acc lab">— EXPERTISE</p>
+    <section className="skills" id="skills" ref={ref}>
+      <div className="sk-stick">
+        <p className="mono acc lab sk-lab">— EXPERTISE</p>
         <div className="pcards">
-          {cards.map((c) => (
-            <motion.div key={c.t} className={'pc ' + c.bg} style={{ rotate: c.r ?? 0, y: c.y ?? 0 }}>
-              <i className="corner a" /><i className="corner b" />
-              <div className="pc-ic">{c.ic}</div>
-              <p className="mono">{c.t}</p>
-              <small className="mono">{c.n} TOOLS</small>
-            </motion.div>
-          ))}
-        </div>
-        <div className="sk-groups">
-          {C.skillGroups.map((g) => (
-            <div key={g.title}>
-              <h3 className="mono">{g.title.toUpperCase()}</h3>
-              <div className="chips">{g.items.map((it) => <span key={it}>{it}</span>)}</div>
-            </div>
-          ))}
+          {skillCards.map((c, i) => <PlayCard key={c.t} c={c} i={i} p={scrollYProgress} m={m} />)}
         </div>
       </div>
     </section>
@@ -358,24 +384,52 @@ export function Credentials() {
 }
 
 /* ---------- journey ---------- */
+function JNode({ s, i, p, pos, side, m }: { s: { n: string; t: string; s: string; y: string; d: string[] }; i: number; p: MotionValue<number>; pos: [number, number]; side: number; m: boolean }) {
+  const k = [(i - 1) / 3, i / 3, (i + 1) / 3]
+  const op = useTransform(p, k, [0.22, 1, 0.22], { clamp: true })
+  const sc = useTransform(p, k, [0.86, 1, 0.86], { clamp: true })
+  const keys = i === 0 ? [0, 1 / 3] : i === 3 ? [2 / 3, 1] : k
+  const o = useTransform(p, keys, i === 0 ? [1, 0.22] : i === 3 ? [0.22, 1] : [0.22, 1, 0.22])
+  const sk = useTransform(p, keys, i === 0 ? [1, 0.86] : i === 3 ? [0.86, 1] : [0.86, 1, 0.86])
+  void op; void sc
+  return (
+    <motion.div className="jnode" style={{ x: pos[0], y: pos[1], opacity: o, scale: sk, width: side, height: side, marginLeft: -side / 2, marginTop: -side / 2 }}>
+      <div className="jd" />
+      <div className="jd-in" style={{ width: side * 0.74 }}>
+        <em>{s.n}</em>
+        <h4>{s.t}</h4>
+        <small className="mono">{s.s} · {s.y}</small>
+        <ul>{s.d.slice(0, m ? 1 : 2).map((q) => <li key={q}>{q}</li>)}</ul>
+      </div>
+    </motion.div>
+  )
+}
+
 export function Journey() {
+  const m = useMobile(700)
+  const ref = useRef<HTMLDivElement>(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
   const steps = [
     { n: '01', t: 'High school diploma', s: 'Açık Öğretim Lisesi', y: '2025', d: ['Completed high school diploma.'] },
     ...[...C.experience].slice(0, 3).reverse().map((j, i) => ({ n: '0' + (i + 2), t: j.title, s: j.org, y: j.period, d: j.points })),
   ]
+  const side = m ? 250 : 420
+  const h = side * 0.7071
+  const R = h * 1.75, D = h * 1.4
+  const pos: [number, number][] = [[0, 0], [R, D], [0, 2 * D], [-R, D]]
+  const cx = useTransform(scrollYProgress, [0, 1 / 3, 2 / 3, 1], pos.map((q) => -q[0]))
+  const cy = useTransform(scrollYProgress, [0, 1 / 3, 2 / 3, 1], pos.map((q) => -q[1]))
   return (
-    <section className="sec journey" id="journey">
-      <div className="wrap">
+    <section className="journey" id="journey">
+      <div className="wrap jhead">
         <h2 className="mid">A journey shaped by what I've <em>learned, built,</em> and <em>become.</em></h2>
         <p className="jsub">A timeline of what I learned, what challenged me, and what I built along the way.</p>
-        <div className="jgrid">
-          {steps.map((s, i) => (
-            <motion.div key={s.n} className="jn" initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-5%' }} transition={{ duration: 0.8, delay: i * 0.1 }}>
-              <div className="dia"><div className="dia-in"><em>{s.n}</em><b>{s.t}</b><small className="mono">{s.y}</small></div></div>
-              <h4>{s.s}</h4>
-              <ul>{s.d.map((p) => <li key={p}>{p}</li>)}</ul>
-            </motion.div>
-          ))}
+      </div>
+      <div className="jtrack" ref={ref}>
+        <div className="jstick">
+          <motion.div className="jcam" style={{ x: cx, y: cy }}>
+            {steps.map((s, i) => <JNode key={s.n} s={s} i={i} p={scrollYProgress} pos={pos[i]} side={side} m={m} />)}
+          </motion.div>
         </div>
       </div>
     </section>
