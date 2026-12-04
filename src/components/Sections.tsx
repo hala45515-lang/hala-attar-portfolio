@@ -21,7 +21,8 @@ export interface Work {
   meta: [string, string][]
 }
 
-export const works: Work[] = [
+const workOrder = ['OMS GLOBAL', "TENDO'S POS", 'HABIB ACADEMY', 'SUGAR BLOOM', 'HALAFLORA', 'COZY CROCHET', 'STREAMVIBE']
+const worksRaw: Work[] = [
   { title: "TENDO'S POS", kind: 'Restaurant POS · Live', desc: C.tendos.description, tags: C.tendos.tags, link: C.tendos.link, linkLabel: 'Open live system', visual: 'pos', points: C.tendos.highlights, meta: [['Type', 'Delivered to a restaurant client'], ['Year', '2026']] },
   { title: 'OMS GLOBAL', kind: 'Order management system', desc: C.oms.description, tags: C.oms.tags, visual: 'oms', points: C.oms.points, meta: [['Type', 'Delivered to a client'], ['Year', '2026']] },
   { title: 'HABIB ACADEMY', kind: 'Learning management system', desc: C.habib.description, tags: C.habib.tags, link: C.habib.link, linkLabel: C.habib.linkLabel, visual: 'img', image: C.habibImage, gallery: C.habibGallery, meta: [['Type', 'Internship · Live platform'], ['Year', '2026']] },
@@ -38,6 +39,7 @@ export const works: Work[] = [
     meta: [['Type', p.kind]],
   })),
 ]
+export const works: Work[] = [...worksRaw].sort((a, b) => { const x = workOrder.indexOf(a.title), y = workOrder.indexOf(b.title); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y) })
 
 const nav = [['about', 'ABOUT'], ['work', 'WORK'], ['skills', 'SKILLS'], ['credentials', 'CREDENTIALS'], ['journey', 'JOURNEY'], ['contact', 'CONTACT']]
 
