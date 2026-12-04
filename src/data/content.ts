@@ -1,6 +1,15 @@
-import omsDashboard from '../assets/images/oms-dashboard.jpg'
-import omsOrders from '../assets/images/oms-orders.jpg'
-import omsAnalytics from '../assets/images/oms-analytics.jpg'
+import omsLogin from '../assets/images/oms-login.jpg'
+import omsDashboard from '../assets/images/oms-dash2.jpg'
+import omsOrders from '../assets/images/oms-orders2.jpg'
+import omsAnalytics from '../assets/images/oms-analytics2.jpg'
+import habibDash from '../assets/images/habib-dash.jpg'
+import habibLectures from '../assets/images/habib-lectures.jpg'
+import habibSettings from '../assets/images/habib-settings.jpg'
+import sbGallery from '../assets/images/sb-gallery.jpg'
+import sbMenu from '../assets/images/sb-menu.jpg'
+import sbBuilder from '../assets/images/sb-builder.jpg'
+import glowShop from '../assets/images/glow-shop.jpg'
+import glowShade from '../assets/images/glow-shade.jpg'
 import streamvibe from '../assets/images/streamvibe.jpg'
 import aleppoKitchen from '../assets/images/aleppo-kitchen.jpg'
 import glowcart from '../assets/images/glowcart.jpg'
@@ -11,7 +20,6 @@ import posReports from '../assets/images/pos-reports.jpg'
 import financeImg from '../assets/images/finance-ui.jpg'
 import hrDashboard from '../assets/images/hr-dashboard.jpg'
 import hrEmployees from '../assets/images/hr-employees.jpg'
-import habibShot from '../assets/images/habib-academy.jpg'
 import itdsDashboard from '../assets/images/itds-dashboard.jpg'
 import itdsTickets from '../assets/images/itds-tickets.jpg'
 import itdsReports from '../assets/images/itds-reports.jpg'
@@ -152,6 +160,7 @@ export const tendos = {
 }
 
 export const omsTabs = [
+  { label: 'Login', url: 'oms / login', image: omsLogin },
   { label: 'Dashboard', url: 'oms / dashboard', image: omsDashboard },
   { label: 'Orders', url: 'oms / orders', image: omsOrders },
   { label: 'Analytics', url: 'oms / analytics', image: omsAnalytics },
@@ -215,6 +224,7 @@ export const projects: Project[] = [
     tags: ['Next.js 14', 'Firebase', 'Zustand', 'Claude API', 'iyzico'],
     link: 'https://glowup-store-iota.vercel.app/',
     image: glowcart,
+    gallery: [glowShop, glowShade],
   },
   {
     title: 'Sugar Bloom',
@@ -223,6 +233,7 @@ export const projects: Project[] = [
     tags: ['Next.js 14', 'TypeScript', 'Tailwind', 'Framer Motion'],
     link: 'https://sugar-bloom-peach.vercel.app/',
     image: sugarBloom,
+    gallery: [sbGallery, sbMenu, sbBuilder],
   },
   {
     title: 'Cozy Crochet',
@@ -258,4 +269,5 @@ export const projects: Project[] = [
   },
 ]
 
-export const habibImage = habibShot
+export const habibImage = habibDash
+export const habibGallery = [habibDash, habibLectures, habibSettings]

@@ -24,7 +24,7 @@ export interface Work {
 export const works: Work[] = [
   { title: "TENDO'S POS", kind: 'Restaurant POS · Live', desc: C.tendos.description, tags: C.tendos.tags, link: C.tendos.link, linkLabel: 'Open live system', visual: 'pos', points: C.tendos.highlights, meta: [['Type', 'Delivered to a restaurant client'], ['Year', '2026']] },
   { title: 'OMS GLOBAL', kind: 'Order management system', desc: C.oms.description, tags: C.oms.tags, visual: 'oms', points: C.oms.points, meta: [['Type', 'Delivered to a client'], ['Year', '2026']] },
-  { title: 'HABIB ACADEMY', kind: 'Learning management system', desc: C.habib.description, tags: C.habib.tags, link: C.habib.link, linkLabel: C.habib.linkLabel, visual: 'img', image: C.habibImage, meta: [['Type', 'Internship · Live platform'], ['Year', '2026']] },
+  { title: 'HABIB ACADEMY', kind: 'Learning management system', desc: C.habib.description, tags: C.habib.tags, link: C.habib.link, linkLabel: C.habib.linkLabel, visual: 'img', image: C.habibImage, gallery: C.habibGallery, meta: [['Type', 'Internship · Live platform'], ['Year', '2026']] },
   ...C.projects.map<Work>((p) => ({
     title: p.title.toUpperCase(),
     kind: p.kind,
@@ -181,7 +181,7 @@ export function About() {
 
 /* ---------- work ---------- */
 function OmsShowcase() {
-  const [tab, setTab] = useState(0)
+  const [tab, setTab] = useState(1)
   return (
     <div className="browser">
       <div className="browser-bar"><i /><i /><i /><span>{C.omsTabs[tab].url}</span></div>
@@ -199,7 +199,7 @@ function OmsShowcase() {
 
 function Visual({ w, big }: { w: Work; big?: boolean }) {
   if (w.visual === 'pos') return <div className="v-pos"><PosMock /></div>
-  if (w.visual === 'oms') return big ? <OmsShowcase /> : <img className="v-img" src={C.omsTabs[0].image} alt={w.title} loading="lazy" />
+  if (w.visual === 'oms') return big ? <OmsShowcase /> : <img className="v-img" src={C.omsTabs[1].image} alt={w.title} loading="lazy" />
   if (big && w.gallery) return <div className="gal">{w.gallery.map((g, k) => <img key={k} className="v-img" src={g} alt={`${w.title} screen ${k + 1}`} loading="lazy" />)}</div>
   if (w.visual === 'img' && w.image) return <img className="v-img" src={w.image} alt={w.title} loading="lazy" />
   if (w.visual === 'habib') return <div className="v-type habib"><small>LEARNING MANAGEMENT SYSTEM</small><b>Habib Academy</b><span>habib-academy.tech</span></div>
@@ -216,6 +216,25 @@ export function Work({ open }: { open: (i: number) => void }) {
   }
   const go = (dir: number) => row.current?.scrollBy({ left: dir * Math.min(900, window.innerWidth * 0.8), behavior: 'smooth' })
   const drag = useRef({ down: false, x: 0, l: 0, moved: false })
+  const hold = useRef(false)
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let raf = 0, dir = 1, pos = 0, last = performance.now(), pause = 0
+    const tick = (now: number) => {
+      const el = row.current, dt = Math.min(50, now - last); last = now
+      if (el && !hold.current && !document.body.classList.contains('cs-open') && now > pause) {
+        const max = el.scrollWidth - el.clientWidth
+        if (Math.abs(el.scrollLeft - pos) > 2) pos = el.scrollLeft
+        pos += dir * 0.028 * dt
+        if (pos >= max) { pos = max; dir = -1; pause = now + 1500 }
+        if (pos <= 0) { pos = 0; dir = 1; pause = now + 1500 }
+        el.scrollLeft = pos
+      } else if (el) pos = el.scrollLeft
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [])
   return (
     <section className="sec work" id="work">
       <div className="wrap">
@@ -227,7 +246,7 @@ export function Work({ open }: { open: (i: number) => void }) {
         </div>
       </div>
       <div
-        className="rail" ref={row} onScroll={onScroll}
+        className="rail" ref={row} onScroll={onScroll} onMouseEnter={() => { hold.current = true }} onMouseLeave={() => { hold.current = false }} onTouchStart={() => { hold.current = true }} onTouchEnd={() => { setTimeout(() => { hold.current = false }, 2500) }} onWheel={() => { hold.current = true; setTimeout(() => { hold.current = false }, 2500) }}
         onPointerDown={(e) => { if (e.pointerType !== 'mouse') return; drag.current = { down: true, x: e.clientX, l: row.current!.scrollLeft, moved: false } }}
         onPointerMove={(e) => { const d = drag.current; if (!d.down) return; const dx = e.clientX - d.x; if (Math.abs(dx) > 6) d.moved = true; row.current!.scrollLeft = d.l - dx }}
         onPointerUp={() => { drag.current.down = false }}
@@ -310,7 +329,7 @@ const skillCards = [
 function PlayCard({ c, i, p, m }: { c: (typeof skillCards)[number]; i: number; p: MotionValue<number>; m: boolean }) {
   const d = i - 1
   const gx = m ? 0 : Math.min(390, (window.innerWidth - 400) / 2)
-  const gy = m ? 246 : 0
+  const gy = m ? 244 : 0
   const x = useTransform(p, [0, 0.22, 0.6, 1], [0, d * gx * 0.8, d * gx, d * gx])
   const y = useTransform(p, [0, 0.22, 0.6, 1], [0, d * gy * 0.85 + (d === 0 ? -8 : 10), d * gy, d * gy + (m ? 0 : [12, -8, 16][i])])
   const rz = useTransform(p, [0, 0.22, 0.6, 1], [[-2, 1, 3][i], d * 7, [-2, 0, 3][i], [-3, 0, 4][i]])
@@ -407,7 +426,7 @@ function JNode({ s, i, p, pos, side, m }: { s: { n: string; t: string; s: string
   void op; void sc
   return (
     <motion.div className="jnode" style={{ x: pos[0], y: pos[1], opacity: o, scale: sk, width: side, height: side, marginLeft: -side / 2, marginTop: -side / 2 }}>
-      <div className="jd" />
+      <svg className="jd" viewBox="0 0 100 100" aria-hidden="true"><path className="jd-p" d="M99.00,50.00 L98.93,51.28 L98.71,52.55 L98.34,53.80 L97.83,55.03 L97.18,56.21 L96.39,57.35 L95.48,58.43 L94.43,59.44 L93.27,60.39 L91.99,61.25 L90.59,62.02 L89.07,62.69 L87.42,63.25 L85.60,63.67 L83.26,63.78 L84.84,65.51 L85.83,67.09 L86.60,68.65 L87.20,70.20 L87.64,71.73 L87.94,73.25 L88.10,74.74 L88.12,76.20 L88.00,77.61 L87.75,78.97 L87.38,80.27 L86.87,81.49 L86.24,82.63 L85.50,83.69 L84.65,84.65 L83.69,85.50 L82.63,86.24 L81.49,86.87 L80.27,87.38 L78.97,87.75 L77.61,88.00 L76.20,88.12 L74.74,88.10 L73.25,87.94 L71.73,87.64 L70.20,87.20 L68.65,86.60 L67.09,85.83 L65.51,84.84 L63.78,83.26 L63.67,85.60 L63.25,87.42 L62.69,89.07 L62.02,90.59 L61.25,91.99 L60.39,93.27 L59.44,94.43 L58.43,95.48 L57.35,96.39 L56.21,97.18 L55.03,97.83 L53.80,98.34 L52.55,98.71 L51.28,98.93 L50.00,99.00 L48.72,98.93 L47.45,98.71 L46.20,98.34 L44.97,97.83 L43.79,97.18 L42.65,96.39 L41.57,95.48 L40.56,94.43 L39.61,93.27 L38.75,91.99 L37.98,90.59 L37.31,89.07 L36.75,87.42 L36.33,85.60 L36.22,83.26 L34.49,84.84 L32.91,85.83 L31.35,86.60 L29.80,87.20 L28.27,87.64 L26.75,87.94 L25.26,88.10 L23.80,88.12 L22.39,88.00 L21.03,87.75 L19.73,87.38 L18.51,86.87 L17.37,86.24 L16.31,85.50 L15.35,84.65 L14.50,83.69 L13.76,82.63 L13.13,81.49 L12.62,80.27 L12.25,78.97 L12.00,77.61 L11.88,76.20 L11.90,74.74 L12.06,73.25 L12.36,71.73 L12.80,70.20 L13.40,68.65 L14.17,67.09 L15.16,65.51 L16.74,63.78 L14.40,63.67 L12.58,63.25 L10.93,62.69 L9.41,62.02 L8.01,61.25 L6.73,60.39 L5.57,59.44 L4.52,58.43 L3.61,57.35 L2.82,56.21 L2.17,55.03 L1.66,53.80 L1.29,52.55 L1.07,51.28 L1.00,50.00 L1.07,48.72 L1.29,47.45 L1.66,46.20 L2.17,44.97 L2.82,43.79 L3.61,42.65 L4.52,41.57 L5.57,40.56 L6.73,39.61 L8.01,38.75 L9.41,37.98 L10.93,37.31 L12.58,36.75 L14.40,36.33 L16.74,36.22 L15.16,34.49 L14.17,32.91 L13.40,31.35 L12.80,29.80 L12.36,28.27 L12.06,26.75 L11.90,25.26 L11.88,23.80 L12.00,22.39 L12.25,21.03 L12.62,19.73 L13.13,18.51 L13.76,17.37 L14.50,16.31 L15.35,15.35 L16.31,14.50 L17.37,13.76 L18.51,13.13 L19.73,12.62 L21.03,12.25 L22.39,12.00 L23.80,11.88 L25.26,11.90 L26.75,12.06 L28.27,12.36 L29.80,12.80 L31.35,13.40 L32.91,14.17 L34.49,15.16 L36.22,16.74 L36.33,14.40 L36.75,12.58 L37.31,10.93 L37.98,9.41 L38.75,8.01 L39.61,6.73 L40.56,5.57 L41.57,4.52 L42.65,3.61 L43.79,2.82 L44.97,2.17 L46.20,1.66 L47.45,1.29 L48.72,1.07 L50.00,1.00 L51.28,1.07 L52.55,1.29 L53.80,1.66 L55.03,2.17 L56.21,2.82 L57.35,3.61 L58.43,4.52 L59.44,5.57 L60.39,6.73 L61.25,8.01 L62.02,9.41 L62.69,10.93 L63.25,12.58 L63.67,14.40 L63.78,16.74 L65.51,15.16 L67.09,14.17 L68.65,13.40 L70.20,12.80 L71.73,12.36 L73.25,12.06 L74.74,11.90 L76.20,11.88 L77.61,12.00 L78.97,12.25 L80.27,12.62 L81.49,13.13 L82.63,13.76 L83.69,14.50 L84.65,15.35 L85.50,16.31 L86.24,17.37 L86.87,18.51 L87.38,19.73 L87.75,21.03 L88.00,22.39 L88.12,23.80 L88.10,25.26 L87.94,26.75 L87.64,28.27 L87.20,29.80 L86.60,31.35 L85.83,32.91 L84.84,34.49 L83.26,36.22 L85.60,36.33 L87.42,36.75 L89.07,37.31 L90.59,37.98 L91.99,38.75 L93.27,39.61 L94.43,40.56 L95.48,41.57 L96.39,42.65 L97.18,43.79 L97.83,44.97 L98.34,46.20 L98.71,47.45 L98.93,48.72Z" /></svg>
       <div className="jd-in" style={{ width: side * 0.74 }}>
         <em>{s.n}</em>
         <h4>{s.t}</h4>
@@ -522,20 +541,14 @@ export function Contact() {
 const embers = Array.from({ length: 26 }, (_, i) => ({ l: (i * 37 + 11) % 100, d: 6 + ((i * 7) % 9), s: 3 + ((i * 5) % 6), dl: -((i * 13) % 14) }))
 
 export function Footer() {
-  const word = 'HALA ATTAR'.split('')
   return (
     <footer className="ft">
       <div className="ft-fire" aria-hidden><i /><i /><i /></div>
       <div className="ft-embers" aria-hidden>{embers.map((e, i) => <span key={i} style={{ left: e.l + '%', width: e.s, height: e.s, animationDuration: e.d + 's', animationDelay: e.dl + 's' }} />)}</div>
       <div className="wrap ft-top">
-        <p className="mono">— THE END, FOR NOW</p>
+        <div className="ft-name"><p className="mono">— THE END, FOR NOW</p><h2>Hala <em>Attar</em></h2></div>
         <a className="ft-cta" href={C.links.whatsapp} target="_blank" rel="noopener">Got an idea? <em>Let's talk</em> <span>↗</span></a>
       </div>
-      <motion.h2 className="ft-big" aria-label="Hala Attar" initial="h" whileInView="v" viewport={{ once: true, amount: 0.3 }} transition={{ staggerChildren: 0.05 }}>
-        {word.map((ch, i) => (
-          <motion.span key={i} aria-hidden variants={{ h: { y: '60%', opacity: 0 }, v: { y: 0, opacity: 1 } }} transition={{ duration: 0.8, ease: [0.2, 0.8, 0.2, 1] }}>{ch === ' ' ? '\u00a0' : ch}</motion.span>
-        ))}
-      </motion.h2>
       <div className="wrap ft-in">
         <div><Logo cls="ft-lg" /><p className="mono">FRONT-END &amp; FULL-STACK DEVELOPER · İZMIR · © {new Date().getFullYear()}</p></div>
         <nav className="mono">
