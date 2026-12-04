@@ -28,6 +28,18 @@ import itdsDashboard from '../assets/images/itds-dashboard.jpg'
 import itdsTickets from '../assets/images/itds-tickets.jpg'
 import itdsReports from '../assets/images/itds-reports.jpg'
 import itdsNew from '../assets/images/itds-newticket.jpg'
+import cc1 from '../assets/images/cc-1.jpg'
+import cc2 from '../assets/images/cc-2.jpg'
+import cc3 from '../assets/images/cc-3.jpg'
+import hf1 from '../assets/images/hf-1.jpg'
+import hf2 from '../assets/images/hf-2.jpg'
+import hf3 from '../assets/images/hf-3.jpg'
+import ak1 from '../assets/images/ak-1.jpg'
+import ak2 from '../assets/images/ak-2.jpg'
+import ak3 from '../assets/images/ak-3.jpg'
+import sv1 from '../assets/images/sv-1.jpg'
+import sv2 from '../assets/images/sv-2.jpg'
+import sv3 from '../assets/images/sv-3.jpg'
 import halaflora from '../assets/images/halaflora.jpg'
 
 export const links = {
@@ -247,6 +259,7 @@ export const projects: Project[] = [
     tags: ['Next.js', 'Vercel'],
     link: 'https://cozy-crochet-design-art.vercel.app/',
     image: cozyCrochet,
+    gallery: [cozyCrochet, cc1, cc2, cc3],
   },
   {
     title: 'Halaflora',
@@ -255,6 +268,7 @@ export const projects: Project[] = [
     tags: ['Next.js', 'React'],
     link: 'https://halaflora.vercel.app/',
     image: halaflora,
+    gallery: [halaflora, hf1, hf2, hf3],
   },
   {
     title: 'Aleppo Kitchen',
@@ -263,6 +277,7 @@ export const projects: Project[] = [
     tags: ['React', 'JavaScript'],
     link: 'https://aleppo-kitchen-with-react.vercel.app/',
     image: aleppoKitchen,
+    gallery: [aleppoKitchen, ak1, ak2, ak3],
   },
   {
     title: 'StreamVibe',
@@ -271,6 +286,7 @@ export const projects: Project[] = [
     tags: ['React', 'Tailwind'],
     link: 'https://team-project-ivory-two.vercel.app/',
     image: streamvibe,
+    gallery: [streamvibe, sv1, sv2, sv3],
   },
 ]
 
