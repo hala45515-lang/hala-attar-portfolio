@@ -365,7 +365,7 @@ export function CaseStudy({ i, close, go }: { i: number | null; close: () => voi
             <p className="mono acc">{String(i + 1).padStart(2, '0')} / {w.kind.toUpperCase()}</p>
             <h2>{w.title}</h2>
             <div className="cs-meta">
-              {[...w.meta, ['Stack', w.tags.join('\n')]].map(([k, v]) => (<div key={k}><small className="mono">{k.toUpperCase()}</small><p>{v}</p></div>))}
+              {[...w.meta, ['Stack', w.tags.join('\n')]].map(([k, v]) => (<div key={k}><small className="mono">{k.toUpperCase()}</small><p className={k === 'Stack' && w.tags.length > 5 ? 'stk2' : undefined}>{v}</p></div>))}
             </div>
             {w.link && <a className="btn" href={w.link} target="_blank" rel="noopener">{(w.linkLabel ?? 'View live').toUpperCase()} ↗</a>}
             <div className="cs-vis"><Visual w={w} big /></div>

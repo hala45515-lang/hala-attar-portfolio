@@ -365,3 +365,4 @@ h2.big sup{font-family:var(--mono);font-size:.9rem;font-weight:400;vertical-alig
 .pc.lilac>.pc-back,.pc.blush>.pc-back{justify-content:center}
 .gal .v-img{width:100%;aspect-ratio:16/10;height:auto;object-fit:cover;object-position:top center;display:block}
 .tabs{flex-wrap:wrap}
+.cs-meta p.stk2{column-count:2;column-gap:28px}.cs-meta p.stk2{break-inside:avoid}
