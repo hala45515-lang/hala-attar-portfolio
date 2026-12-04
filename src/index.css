@@ -433,7 +433,7 @@ html,body{overflow-x:clip}.journey{overflow-x:clip}
 :root[lang=ar] .ft-cta{direction:rtl}
 :root[lang=ar] .ft-in>div p{direction:rtl;text-align:left}
 /* Arabic: no uppercase, so small mono labels look tiny and thin. Scale them up. */
-:root[lang=ar] :is(.lab,.hint,.cred-hint,.ct-tx small,.ff-intro,.cs-bar,.cs-note,.langline,.hv-cap small,.wc-tags,.wc-top,.eyebrow){font-size:1.2em;font-weight:500}
+:root[lang=ar] :is(.lab,.hint,.cred-hint,.ff-intro,.cs-bar,.cs-note,.langline,.hv-cap small,.wc-tags,.wc-top,.eyebrow){font-size:1.2em;font-weight:500}
 :root[lang=ar] .ft-in .mono,:root[lang=ar] .ft-in nav a,:root[lang=ar] .ft-in .top{font-size:14px;font-weight:500;color:inherit}
 :root[lang=ar] .ft-in nav{gap:22px}
 :root[lang=ar] .jd-in li{font-size:.95rem;font-weight:500;color:var(--ink);opacity:.9}
@@ -450,3 +450,4 @@ html,body{overflow-x:clip}.journey{overflow-x:clip}
 /* Arabic skills cards: more air under the title */
 :root[lang=ar] .pc-back h3{margin-bottom:16px;line-height:1.25}
 @media(max-width:900px){:root[lang=ar] .pc-back h3{margin-bottom:6px}}
+.form input,.form textarea{width:100%;box-sizing:border-box;min-width:0}
