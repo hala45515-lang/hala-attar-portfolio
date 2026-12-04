@@ -14,7 +14,7 @@ export function useLang(lang: Lang) {
     localStorage.setItem('lang', lang)
     const tr = (o: string): string => {
       if (lang === 'en') return o
-      const k = norm(o.replace(/^@/, ''))
+      const k = norm(o)
       const e = dict[k]
       return e ? e[idx[lang]] : o
     }
@@ -34,7 +34,7 @@ export function useLang(lang: Lang) {
         const v = el.getAttribute(a); if (v === null) continue
         const ok = 'data-o-' + a, os = el.getAttribute(ok)
         const o = os !== null && el.getAttribute('data-s-' + a) === v ? os : v
-        const t = lang === 'en' ? o : tr('@' + o)
+        const t = lang === 'en' ? o : tr(o)
         if (t !== v) el.setAttribute(a, t)
         el.setAttribute(ok, o); el.setAttribute('data-s-' + a, t)
       }

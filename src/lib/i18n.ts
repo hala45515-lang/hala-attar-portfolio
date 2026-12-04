@@ -62,7 +62,7 @@ const rows: [string, string, string][] = [
 ['Built Habib Academy, the learning platform now live online','بنيت منصة Habib Academy التعليمية وهي الآن تعمل على الإنترنت','Şu anda yayında olan Habib Academy öğrenme platformunu geliştirdim'],['Stack: Node.js and MongoDB','التقنيات: Node.js وMongoDB','Teknolojiler: Node.js ve MongoDB'],['İzmir / Remote, 2026','إزمير / عن بُعد، 2026','İzmir / Uzaktan, 2026'],
 ['High School Diploma','شهادة الثانوية','Lise Diploması'],['Açık Öğretim Lisesi','Açık Öğretim Lisesi','Açık Öğretim Lisesi'],['EDUCATION','التعليم','EĞİTİM'],
 ['Açık Öğretim Lisesi (Open Education High School)','Açık Öğretim Lisesi (الثانوية المفتوحة)','Açık Öğretim Lisesi (Açık Öğretim Lisesi)'],['Completed in 2025','أنهيتها في 2025','2025\'te tamamlandı'],
-["A journey shaped by what I've",'مسيرة صنعها ما','Öğrendiklerimle'],['learned, built,','تعلّمته وبنيته','geliştirdiklerimle'],['and','وما','ve'],['become.','صرت عليه.','dönüştüklerimle şekillenen bir yolculuk.'],
+["A journey shaped by what I've",'رحلتي في','Öğrendiklerimle'],['learned, built,','التعلّم والبناء','geliştirdiklerimle'],['and','و','ve'],['become.','التطوّر.','dönüştüklerimle şekillenen bir yolculuk.'],
 ['A timeline of what I learned, what challenged me, and what I built along the way.','خط زمني لما تعلّمته، وما تحدّاني، وما بنيته على الطريق.','Öğrendiklerimin, beni zorlayanların ve yol boyunca geliştirdiklerimin zaman çizelgesi.'],
 ['High school diploma','شهادة الثانوية','Lise diploması'],['Completed high school diploma.','أنهيت دبلوم الثانوية.','Lise diplomasını tamamladım.'],
 ['HTML, CSS, JavaScript, React, Next.js (App Router), TypeScript, Tailwind CSS and Bootstrap.','HTML وCSS وJavaScript وReact وNext.js (App Router) وTypeScript وTailwind CSS وBootstrap.','HTML, CSS, JavaScript, React, Next.js (App Router), TypeScript, Tailwind CSS ve Bootstrap.'],
@@ -97,5 +97,5 @@ const rows: [string, string, string][] = [
 ]
 export const dict: Record<string, [string, string]> = {}
 const n = (s: string) => s.replace(/\s+/g, ' ').trim().toLowerCase()
-rows.forEach(([e, a, t]) => { dict[n(e)] = [a, t] })
+rows.forEach(([e, a, t]) => { dict[n(e.replace(/^@/, ''))] = [a.replace(/^@/, ''), t.replace(/^@/, '')] })
 export const norm = n

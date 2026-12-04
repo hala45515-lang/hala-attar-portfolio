@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'rea
 import heroPortrait from '../assets/images/hero-portrait.jpg'
 import { PosMock } from './PosMock'
 import { Counter } from './ui'
+import { Select } from './Extras'
 import { sendContactEmail } from '../lib/emailjs'
 import * as C from '../data/content'
 
@@ -586,7 +587,7 @@ export function Contact() {
           <div className="ct-list">
             <a className="ct-row wa" href={C.links.whatsapp} target="_blank" rel="noopener">
               <span className="ct-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.100-.6.8-.8 1-.3.2-.6.1a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.700-1.300.1-.1 0-.3 0-.4l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.800 11.900 11.900 0 0 0 4.600 4c1.700.7 2.400.8 3.200.7a2.700 2.700 0 0 0 1.800-1.300 2.200 2.200 0 0 0 .2-1.300c-.1-.1-.3-.2-.6-.3Z" /></svg></span>
-              <span className="ct-tx"><small className="mono">WHATSAPP · TAP TO CHAT</small><b>{C.links.phone}</b></span>
+              <span className="ct-tx"><small className="mono">WHATSAPP · TAP TO CHAT</small><b dir="ltr" className="ph">{C.links.phone}</b></span>
               <span className="ct-ar">→</span>
             </a>
             <a className="ct-row" href={'mailto:' + C.links.email}>
@@ -606,7 +607,7 @@ export function Contact() {
           <label>Full name *<input name="name" required placeholder="Your name" /></label>
           <label>Email address *<input name="email" type="email" required placeholder="you@company.com" /></label>
           <label>Company / Role<input name="company" placeholder="Optional" /></label>
-          <label>Topic *<select name="topic" defaultValue="Freelance project"><option>Freelance project</option><option>Full-time role</option><option>Collaboration</option><option>Other</option></select></label>
+          <Select name="topic" label="Topic *" options={['Freelance project', 'Full-time role', 'Collaboration', 'Other']} />
           <label className="full">Message *<textarea name="message" required rows={5} placeholder="Tell me about your project or role..." /></label>
           <div className="full ctr">
             <button className="send" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Send message  →'}</button>
