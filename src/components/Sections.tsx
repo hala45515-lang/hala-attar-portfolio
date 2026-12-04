@@ -255,7 +255,7 @@ export function About() {
 
 /* ---------- work ---------- */
 function OmsShowcase() {
-  const [tab, setTab] = useState(1)
+  const [tab, setTab] = useState(0)
   return (
     <div className="browser">
       <div className="browser-bar"><i /><i /><i /><span>{C.omsTabs[tab].url}</span></div>
