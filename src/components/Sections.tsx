@@ -107,7 +107,7 @@ export function Navbar({ dark, toggle }: { dark: boolean; toggle: () => void }) 
         <div className="nv-r">
           <button className={'tgl' + (dark ? ' on' : '')} onClick={toggle} aria-label="Toggle dark mode"><i /></button>
           <span className="clk"><b />{time} <em>LOCAL</em></span>
-          <button className="burger" onClick={() => setOpen(!open)} aria-label="Menu"><span className={open ? 'x' : ''} /></button>
+          <button className={'burger' + (open ? ' open' : '')} onClick={() => setOpen(!open)} aria-label="Menu"><i /><i /></button>
         </div>
       </div>
       <div className={'mm' + (open ? ' open' : '')}>

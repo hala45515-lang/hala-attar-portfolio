@@ -30,7 +30,7 @@ export const links = {
 export const roles = ['Full-Stack Developer', 'React & Next.js Engineer', 'Node.js & MongoDB Builder', 'Arabic RTL Interface Specialist']
 
 export const summary =
-  'Full-stack developer building web apps with React, Next.js, TypeScript, Node.js and MongoDB. As a freelancer, I have delivered an order management system and a restaurant POS system to clients, and I completed a full-stack internship on a live learning platform.'
+  'Full-stack developer building web apps with React, Next.js, TypeScript, Node.js and MongoDB. I have freelanced for 2 years, since 2024, delivering an order management system and a restaurant POS system to clients. During my full-stack internship at Habib Academy I built Habib Academy, the learning platform that is now live online.'
 
 export const method =
   'I work methodology-first: user stories and epics, then screen design, then screen-by-screen implementation.'
