@@ -313,7 +313,7 @@ export function Work({ open }: { open: (i: number) => void }) {
     <section className="sec work" id="work">
       <div className="wrap">
         <div className="work-head">
-          <h2 className="big">SELECTED<br />WORK<sup>({String(works.length).padStart(2, '0')})</sup></h2>
+          <h2 className="big">SELECTED WORK<sup>({String(works.length).padStart(2, '0')})</sup></h2>
           <div className="hint mono">
             <span>SCROLL TO EXPLORE →</span> <b>CLICK A PROJECT TO OPEN THE CASE STUDY</b>
           </div>

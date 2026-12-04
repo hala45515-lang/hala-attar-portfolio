@@ -2,6 +2,7 @@ import omsLogin from '../assets/images/oms-login.jpg'
 import omsDashboard from '../assets/images/oms-dash2.jpg'
 import omsOrders from '../assets/images/oms-orders2.jpg'
 import omsAnalytics from '../assets/images/oms-analytics2.jpg'
+import habibShot from '../assets/images/habib-academy.jpg'
 import habibDash from '../assets/images/habib-dash.jpg'
 import habibLectures from '../assets/images/habib-lectures.jpg'
 import habibSettings from '../assets/images/habib-settings.jpg'
@@ -269,5 +270,5 @@ export const projects: Project[] = [
   },
 ]
 
-export const habibImage = habibDash
+export const habibImage = habibShot
 export const habibGallery = [habibDash, habibLectures, habibSettings]
