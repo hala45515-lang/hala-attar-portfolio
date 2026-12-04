@@ -34,7 +34,6 @@ const worksRaw: Work[] = [
     tags: p.tags,
     link: p.link,
     linkLabel: p.link ? 'Live demo' : undefined,
-    repo: ({ 'GLOWCART: MAKEUP E-COMMERCE': 'glowup-store', HALAFLORA: 'halaflora', 'ALEPPO KITCHEN': 'Aleppo-Kitchen-with-react' } as Record<string, string>)[p.title.toUpperCase()],
     visual: p.image ? 'img' : 'type',
     image: p.image,
     gallery: p.gallery,
@@ -375,7 +374,6 @@ export function CaseStudy({ i, close, go }: { i: number | null; close: () => voi
             </div>
             <div className="cs-btns">
               {w.link && <a className="btn" href={w.link} target="_blank" rel="noopener">{(w.linkLabel ?? 'Live demo').toUpperCase()} ↗</a>}
-              {w.repo && <a className="btn ghost" href={'https://github.com/hala45515-lang/' + w.repo} target="_blank" rel="noopener">{'VIEW ON GITHUB'} ↗</a>}
             </div>
             <div className="cs-vis"><Visual w={w} big /></div>
             <p className="cs-d">{w.desc}</p>
