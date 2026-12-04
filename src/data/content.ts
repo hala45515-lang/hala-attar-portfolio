@@ -243,7 +243,7 @@ export const projects: Project[] = [
   },
   {
     title: 'GlowCart: Makeup E-commerce',
-    kind: 'In progress',
+    kind: 'Makeup e-commerce',
     description: 'Online store with product data from a Makeup API, AI features and iyzico payment integration.',
     tags: ['Next.js 14', 'Firebase', 'Zustand', 'Claude API', 'iyzico'],
     link: 'https://glowup-store-iota.vercel.app/',

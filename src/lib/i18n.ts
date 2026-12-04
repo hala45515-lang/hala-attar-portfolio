@@ -47,6 +47,7 @@ const rows: [string, string, string][] = [
 ['Point-of-sale system for the Egyptian market, scoped and built from 43 user stories across 14 epics.','نظام نقطة بيع للسوق المصري، محدّد النطاق ومبني من 43 قصة مستخدم ضمن 14 epic.','Mısır pazarı için satış noktası sistemi; 14 epic altında 43 kullanıcı hikâyesiyle kapsamı belirlenip geliştirildi.'],
 ['DASHBOARD APP','تطبيق لوحة تحكم','PANEL UYGULAMASI'],['Dashboard app','تطبيق لوحة تحكم','Panel uygulaması'],
 ['Modules for income, expenses, accounts, cash, debts and an overview dashboard.','وحدات للدخل والمصاريف والحسابات والكاش والديون ولوحة نظرة عامة.','Gelir, gider, hesaplar, nakit, borçlar ve genel bakış paneli modülleri.'],
+['MAKEUP E-COMMERCE','متجر مكياج إلكتروني','MAKYAJ E-TİCARET'],['Makeup e-commerce','متجر مكياج إلكتروني','Makyaj e-ticaret'],
 ['IN PROGRESS','قيد التنفيذ','DEVAM EDİYOR'],['In progress','قيد التنفيذ','Devam ediyor'],
 ['Online store with product data from a Makeup API, AI features and iyzico payment integration.','متجر إلكتروني ببيانات منتجات من Makeup API، ميزات ذكاء اصطناعي وتكامل دفع iyzico.','Makeup API\'den ürün verisi, yapay zekâ özellikleri ve iyzico ödeme entegrasyonu olan online mağaza.'],
 ['RESTAURANT SITE','موقع مطعم','RESTORAN SİTESİ'],['Restaurant site','موقع مطعم','Restoran sitesi'],
