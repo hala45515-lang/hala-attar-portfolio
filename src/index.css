@@ -227,3 +227,15 @@ h2.big sup{font-family:var(--mono);font-size:.9rem;font-weight:400;vertical-alig
 .gal{display:grid;gap:16px}.gal .v-img{border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
 @media(min-width:900px){.gal{grid-template-columns:1fr 1fr}}
 .ft .ha{color:#f6e9e6;border-color:#e58aa4}.ft .ha u{background:#e58aa4}
+
+/* logo options */
+.nv-logo{letter-spacing:0}
+.lg{display:inline-flex;align-items:center;line-height:1;color:var(--ink);font-size:1.7rem}
+.lg span{font-style:normal}
+.lg-a{font-family:var(--ital);font-style:italic;gap:0}
+.lg-a span{font-style:italic;font-weight:700}.lg-a span:last-child{font-weight:400;color:var(--acc);margin-left:-.06em;font-size:1.08em}
+.ft .lg{color:#f6e9e6}.ft .lg-a span:last-child{color:#e58aa4}.ft-lg{font-size:2rem;margin-bottom:12px}
+.ld-mid h1.ld-ha{border:0;padding:0;display:block;letter-spacing:0;font-size:inherit}
+.lg.xl{font-size:clamp(4.5rem,16vw,9rem);color:#f6e9e6}.ld-mid .lg-a span:last-child{color:#e58aa4}
+@media(max-width:700px){.lg{font-size:1.45rem}}
+.ld-mid h1.ld-ha{margin-bottom:6px}.ld-mid .lg{letter-spacing:0}
