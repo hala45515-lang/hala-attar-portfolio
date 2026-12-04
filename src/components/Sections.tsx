@@ -1,161 +1,178 @@
-import { motion } from 'framer-motion'
-import { useEffect, useState, type FormEvent } from 'react'
+import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import heroPortrait from '../assets/images/hero-portrait.jpg'
 import { PosMock } from './PosMock'
-import { Reveal, Counter } from './ui'
+import { Counter } from './ui'
 import { sendContactEmail } from '../lib/emailjs'
 import * as C from '../data/content'
-import { AnimatePresence } from 'framer-motion'
 
-const nav = [
-  ['top', 'HOME'],
-  ['about', 'ABOUT'],
-  ['work', 'PROJECTS'],
-  ['contact', 'CONTACT'],
+/* ---------- data ---------- */
+export interface Work {
+  title: string
+  kind: string
+  desc: string
+  tags: string[]
+  link?: string
+  linkLabel?: string
+  visual: 'pos' | 'oms' | 'habib' | 'img' | 'type'
+  image?: string
+  points?: string[]
+  meta: [string, string][]
+}
+
+export const works: Work[] = [
+  { title: "TENDO'S POS", kind: 'Restaurant POS · Live', desc: C.tendos.description, tags: C.tendos.tags, link: C.tendos.link, linkLabel: 'Open live system', visual: 'pos', points: C.tendos.highlights, meta: [['Type', 'Delivered to a restaurant client'], ['Year', '2026']] },
+  { title: 'OMS GLOBAL', kind: 'Order management system', desc: C.oms.description, tags: C.oms.tags, visual: 'oms', points: C.oms.points, meta: [['Type', 'Delivered to a client'], ['Year', '2026']] },
+  { title: 'HABIB ACADEMY', kind: 'Learning management system', desc: C.habib.description, tags: C.habib.tags, link: C.habib.link, linkLabel: C.habib.linkLabel, visual: 'habib', meta: [['Type', 'Internship · Live platform'], ['Year', '2026']] },
+  ...C.projects.map<Work>((p) => ({
+    title: p.title.toUpperCase(),
+    kind: p.kind,
+    desc: p.description,
+    tags: p.tags,
+    link: p.link,
+    linkLabel: p.link ? 'View live' : undefined,
+    visual: p.image ? 'img' : 'type',
+    image: p.image,
+    meta: [['Type', p.kind]],
+  })),
 ]
 
-function Arrow({ cls = '' }: { cls?: string }) {
+const nav = [['about', 'ABOUT'], ['work', 'WORK'], ['skills', 'SKILLS'], ['credentials', 'CREDENTIALS'], ['journey', 'JOURNEY'], ['contact', 'CONTACT']]
+
+/* ---------- loader ---------- */
+export function Loader({ done }: { done: () => void }) {
+  const [n, setN] = useState(0)
+  const [out, setOut] = useState(false)
+  useEffect(() => {
+    const start = performance.now()
+    let raf = 0
+    const tick = (t: number) => {
+      const p = Math.min((t - start) / 1500, 1)
+      setN(Math.round(p * 100))
+      if (p < 1) raf = requestAnimationFrame(tick)
+      else setTimeout(() => { setOut(true); setTimeout(done, 700) }, 250)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [done])
   return (
-    <svg className={'ar ' + cls} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
-    </svg>
-  )
-}
-function ArrowUR() {
-  return (
-    <svg className="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M7 7h10v10" /><path d="M7 17 17 7" />
-    </svg>
+    <div className={'loader' + (out ? ' out' : '')} aria-hidden>
+      <div className="ld-mid">
+        <h1>H A L A&nbsp;&nbsp;A T T A R</h1>
+        <i style={{ transform: `scaleX(${n / 100})` }} />
+        <p>FRONT-END&nbsp;&nbsp;/&nbsp;&nbsp;FULL-STACK DEVELOPER</p>
+      </div>
+      <span className="ld-n">{n}</span>
+    </div>
   )
 }
 
-export function Navbar() {
+/* ---------- nav ---------- */
+export function Navbar({ dark, toggle }: { dark: boolean; toggle: () => void }) {
   const [open, setOpen] = useState(false)
-  const [active, setActive] = useState('top')
+  const [active, setActive] = useState('about')
+  const [time, setTime] = useState('')
+  const { scrollYProgress } = useScroll()
   useEffect(() => {
     const f = () => {
-      let cur = 'top'
+      let cur = ''
       for (const [id] of nav) {
         const el = document.getElementById(id)
-        if (el && el.getBoundingClientRect().top < 160) cur = id
+        if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) cur = id
       }
       setActive(cur)
     }
     f()
     window.addEventListener('scroll', f, { passive: true })
-    return () => window.removeEventListener('scroll', f)
+    const tk = () => setTime(new Date().toLocaleTimeString('en-GB'))
+    tk()
+    const id = setInterval(tk, 1000)
+    return () => { window.removeEventListener('scroll', f); clearInterval(id) }
   }, [])
   return (
-    <header className="hdr">
-      <nav className="hdr-in" aria-label="Main navigation">
-        <a href="#top" className="hdr-logo">HA.</a>
-        <ul className="hdr-links">
-          {nav.map(([id, l]) => (
-            <li key={id}><a href={'#' + id} className={active === id ? 'on' : ''}>{l}<span /></a></li>
-          ))}
-          <li><a href={C.links.cv} target="_blank" rel="noopener" className="cvlink">CV ↓</a></li>
-        </ul>
-        <button className="menu-btn" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>
-          <span className={open ? 'x' : ''} />
-        </button>
-      </nav>
-      <div className={'mobile-menu' + (open ? ' open' : '')}>
+    <header className="nv">
+      <motion.i className="nv-prog" style={{ scaleX: scrollYProgress }} />
+      <div className="nv-in">
+        <a href="#about" className="nv-logo">HALA ATTAR<b /></a>
+        <nav className="nv-links">
+          {nav.map(([id, l]) => (<a key={id} href={'#' + id} className={active === id ? 'on' : ''}>{l}</a>))}
+        </nav>
+        <div className="nv-r">
+          <button className={'tgl' + (dark ? ' on' : '')} onClick={toggle} aria-label="Toggle dark mode"><i /></button>
+          <span className="clk"><b />{time} <em>LOCAL</em></span>
+          <button className="burger" onClick={() => setOpen(!open)} aria-label="Menu"><span className={open ? 'x' : ''} /></button>
+        </div>
+      </div>
+      <div className={'mm' + (open ? ' open' : '')}>
         {nav.map(([id, l]) => (<a key={id} href={'#' + id} onClick={() => setOpen(false)}>{l}</a>))}
-        <a href={C.links.cv} target="_blank" rel="noopener" onClick={() => setOpen(false)}>DOWNLOAD CV</a>
+        <a href={C.links.cv} target="_blank" rel="noopener">DOWNLOAD CV ↓</a>
       </div>
     </header>
   )
 }
 
-export function Hero() {
-  const e = [0.22, 0.61, 0.36, 1] as const
-  const up = (d: number) => ({ initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { delay: d, duration: 0.8, ease: e } })
+/* ---------- about ---------- */
+function Float({ children, cls, d = 0 }: { children: ReactNode; cls: string; d?: number }) {
   return (
-    <section className="hero" id="top">
-      <div className="hero-grid-bg" />
-      <div className="hero-top">
-        <div className="row">
-          <span>01 — Full-Stack Developer</span><span className="hl" /><span className="soft">Available for freelance</span>
-        </div>
-        <span className="yr">2026</span>
-      </div>
-      <div className="hero-main">
-        <div className="hero-cols">
-          <div className="hero-text">
-            <motion.p className="hi" {...up(0.2)}>Hi, I'm Hala Attar</motion.p>
-            <h1>
-              <motion.span {...up(0.3)}>FULL-STACK</motion.span>
-              <motion.span className="ind" {...up(0.42)}>DEVELOPER</motion.span>
-            </h1>
-            <motion.p className="intro" {...up(0.55)}>I build web apps with React, Next.js, TypeScript, Node.js and MongoDB. A restaurant POS and an order management system, both delivered to real clients.</motion.p>
-            <motion.div className="hero-btns" {...up(0.7)}>
-              <a className="btn-solid" href="#work">VIEW MY WORK<Arrow /></a>
-              <a className="btn-text" href="#contact">LET'S TALK<Arrow /></a>
-            </motion.div>
-          </div>
-          <motion.div className="hero-art" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3, duration: 1 }}>
-            <svg className="blob" viewBox="0 0 480 620" fill="none" aria-hidden preserveAspectRatio="xMidYMid slice">
-              <path d="M312 38C368 72 422 148 438 236C456 336 404 412 348 478C288 548 214 598 148 586C78 572 42 492 48 406C54 318 102 268 128 198C156 122 148 58 198 32C248 6 268 12 312 38Z" fill="#b47e8b" opacity="0.55" />
-              <path d="M86 214C132 168 214 186 272 164C338 140 392 168 404 230C418 300 364 354 308 404C248 458 176 492 122 454C68 416 28 338 48 278C64 232 52 248 86 214Z" fill="#f3c8d3" opacity="0.7" />
-            </svg>
-            <div className="photo">
-              <img src={heroPortrait} alt="Woman in a hijab seen from behind" />
-              <div className="seal">
-                <svg viewBox="0 0 120 120" aria-hidden>
-                  <defs><path id="badgeCircle" d="M 60,60 m -48,0 a 48,48 0 1,1 96,0 a 48,48 0 1,1 -96,0" /></defs>
-                  <text><textPath href="#badgeCircle">AVAILABLE FOR WORK • </textPath></text>
-                </svg>
-                <a href="#contact" aria-label="Available for work, contact me"><Arrow cls="sm" /></a>
-              </div>
-            </div>
-            <div className="port"><span>Portfolio</span><span className="a">2026</span></div>
-          </motion.div>
-        </div>
-      </div>
-      <div className="hero-bottom">
-        <div className="row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg><span>Scroll to explore</span></div>
-        <div className="row r"><span className="hl" /><span>React • Next.js • TypeScript</span></div>
-      </div>
-    </section>
+    <motion.div className={'fc ' + cls} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-5% 0px' }} transition={{ duration: 0.8, delay: d }}>
+      <motion.div animate={{ y: [0, -7, 0] }} transition={{ duration: 6 + d * 4, repeat: Infinity, ease: 'easeInOut' }}>{children}</motion.div>
+    </motion.div>
   )
 }
 
 export function About() {
-  const items = [
-    ['Focus', 'Full-stack web apps with React, Next.js, TypeScript, Node.js and MongoDB'],
-    ['Approach', C.method],
-    ['Goal', 'Open to freelance projects, collaborations and full-time roles'],
-    ['Languages', C.languages.map((l) => `${l.name} (${l.level})`).join(' · ')],
-  ]
+  const arsenal = ['React', 'Next.js', 'TypeScript', 'Node.js', 'MongoDB', 'Tailwind CSS', 'Arabic RTL', 'Express']
   return (
-    <section className="sec" id="about">
-      <div className="box">
-        <Reveal className="narrow">
-          <div className="head">
-            <p className="lab">02 — About</p>
-            <h2>A bit about me</h2>
+    <section className="sec about" id="about">
+      <div className="dots" />
+      <div className="wrap about-stage">
+        <Float cls="c-stats" d={0.05}>
+          <div className="card stats">
+            <div><b><Counter to={C.stats[0].value} suffix={C.stats[0].suffix} /></b><span>Systems delivered</span></div>
+            <div><b><Counter to={C.stats[1].value} suffix="+" /></b><span>Projects built</span></div>
+            <div><b><Counter to={C.stats[3].value} suffix="+" /></b><span>Technologies used</span></div>
           </div>
-          <div className="about-cols">
-            <div>
-              <p className="lead">{C.summary}</p>
-              <p className="small">Trilingual (Arabic, Turkish, English), with experience building Arabic RTL and multi-language interfaces.</p>
-              <a className="btn-text dark" href={C.links.cv} target="_blank" rel="noopener">Download CV<Arrow /></a>
-            </div>
-            <div className="about-items">
-              {items.map(([h, p], i) => (
-                <div key={h} className="ai" style={{ marginLeft: i % 2 ? 28 : 0 }}>
-                  <span className="ln" />
-                  <div><h3>{h}</h3><p>{p}</p></div>
-                </div>
-              ))}
+        </Float>
+        <Float cls="c-main" d={0.15}>
+          <div className="card main">
+            <p className="mono acc">// ABOUT ME</p>
+            <h2>I build <em>real web apps</em> and clean user experiences.</h2>
+            <p>{C.summary}</p>
+            <p className="sub">{C.method}</p>
+            <div className="btns">
+              <a className="btn" href={C.links.cv} target="_blank" rel="noopener">Download CV ↓</a>
+              <a className="btn ghost" href="#contact">Get in touch</a>
             </div>
           </div>
-        </Reveal>
+        </Float>
+        <Float cls="c-photo" d={0.25}>
+          <div className="card photo">
+            <img src={heroPortrait} alt="Woman in a hijab seen from behind" />
+            <p><b>HALA ATTAR</b><i /></p>
+            <small>Full-stack developer · İzmir</small>
+          </div>
+        </Float>
+        <Float cls="c-appr" d={0.35}>
+          <div className="card appr">
+            <p className="mono acc">MY APPROACH</p>
+            {[['Plan first', 'User stories and epics'], ['Design screens', 'Then build screen by screen'], ['Ship and improve', 'Real clients, real feedback']].map(([t], i) => (
+              <div key={t}><em>0{i + 1}.</em><span>{t}</span></div>
+            ))}
+          </div>
+        </Float>
+        <Float cls="c-ars" d={0.45}>
+          <div className="card ars">
+            <p className="mono acc">TECH ARSENAL</p>
+            <div className="chips">{arsenal.map((a) => <span key={a}>{a}</span>)}</div>
+          </div>
+        </Float>
       </div>
+      <div className="wrap langline mono">LANGUAGES &nbsp;/&nbsp; {C.languages.map((l) => `${l.name.toUpperCase()} (${l.level.toUpperCase()})`).join('  ·  ')}</div>
     </section>
   )
 }
 
+/* ---------- work ---------- */
 function OmsShowcase() {
   const [tab, setTab] = useState(0)
   return (
@@ -173,116 +190,129 @@ function OmsShowcase() {
   )
 }
 
-export function Work() {
-  const t = C.tendos
+function Visual({ w, big }: { w: Work; big?: boolean }) {
+  if (w.visual === 'pos') return <div className="v-pos"><PosMock /></div>
+  if (w.visual === 'oms') return big ? <OmsShowcase /> : <img className="v-img" src={C.omsTabs[0].image} alt={w.title} loading="lazy" />
+  if (w.visual === 'img' && w.image) return <img className="v-img" src={w.image} alt={w.title} loading="lazy" />
+  if (w.visual === 'habib') return <div className="v-type habib"><small>LEARNING MANAGEMENT SYSTEM</small><b>Habib Academy</b><span>habib-academy.tech</span></div>
+  return <div className="v-type"><small>{w.kind.toUpperCase()}</small><b>{w.title.split(/[ :]/)[0]}</b></div>
+}
+
+export function Work({ open }: { open: (i: number) => void }) {
+  const row = useRef<HTMLDivElement>(null)
+  const [prog, setProg] = useState(0)
+  const onScroll = () => {
+    const el = row.current
+    if (!el) return
+    setProg(el.scrollLeft / Math.max(1, el.scrollWidth - el.clientWidth))
+  }
+  const go = (dir: number) => row.current?.scrollBy({ left: dir * Math.min(900, window.innerWidth * 0.8), behavior: 'smooth' })
+  const drag = useRef({ down: false, x: 0, l: 0, moved: false })
   return (
     <section className="sec work" id="work">
-      <div className="work-dots" />
-      <div className="work-glow g1" /><div className="work-glow g2" />
-      <div className="box rel">
-        <Reveal className="head wide">
-          <div className="lab-row"><span className="lab">03 — Selected Work</span><span className="lab-line" /></div>
-          <h2>Projects</h2>
-        </Reveal>
-
-        <div className="stage">
-          <div className="deco d1" /><div className="deco d2" /><div className="deco d3" />
-
-          <Reveal className="pj p1">
-            <div className="pj-frame shadow2"><div className="pos-wrap"><PosMock /></div></div>
-            <div className="badge b-l">01</div>
-            <div className="pills side">{t.tags.slice(0, 2).map((x) => <span key={x}>{x}</span>)}</div>
-            <div className="cap">
-              <h3>{t.title}</h3>
-              <p>{t.kind}. {t.description}</p>
-              <a href={t.link} target="_blank" rel="noopener" className="btn-text dark">Open live system<ArrowUR /></a>
-            </div>
-          </Reveal>
-
-          <Reveal className="pj p2" delay={0.1}>
-            <div className="pj-frame shadow1"><OmsShowcase /></div>
-            <div className="badge b-r">02</div>
-            <span className="tick" />
-            <div className="cap">
-              <h3>{C.oms.title}</h3>
-              <p>{C.oms.kind}. {C.oms.description}</p>
-              <div className="tagline">{C.oms.tags.join(' · ')}</div>
-            </div>
-          </Reveal>
-
-          <Reveal className="pj p3" delay={0.15}>
-            <div className="pj-frame shadow2 habib-vis">
-              <div className="hv-bar"><i /><i /><i /><span>{C.habib.linkLabel}</span></div>
-              <div className="hv-body">
-                <small>Learning management system</small>
-                <b>Habib Academy</b>
-                <span>Next.js · Node.js · Express · MongoDB</span>
-              </div>
-            </div>
-            <div className="badge b-l">03</div>
-            <div className="pills side">{C.habib.tags.slice(0, 2).map((x) => <span key={x}>{x}</span>)}</div>
-            <div className="cap">
-              <h3>{C.habib.title}</h3>
-              <p>{C.habib.kind}. {C.habib.description}</p>
-              <a href={C.habib.link} target="_blank" rel="noopener" className="btn-text dark">{C.habib.linkLabel}<ArrowUR /></a>
-            </div>
-          </Reveal>
-
-          <div className="floatpill fp1"><span>Full-Stack Development</span></div>
-          <div className="floatpill fp2 sage"><span>React</span><i /><span>Next.js</span></div>
+      <div className="wrap">
+        <div className="work-head">
+          <h2 className="big">SELECTED<br />WORK<sup>({String(works.length).padStart(2, '0')})</sup></h2>
+          <div className="hint mono">
+            <span>SCROLL TO EXPLORE →</span> <b>CLICK A PROJECT TO OPEN THE CASE STUDY</b>
+          </div>
         </div>
-
-        <Reveal className="more">
-          <p className="lab">More projects</p>
-          <div className="more-list">
-            {C.projects.map((p, i) => {
-              const Tag = p.link ? 'a' : 'div'
-              return (
-                <Tag key={p.title} className="mrow" {...(p.link ? { href: p.link, target: '_blank', rel: 'noopener' } : {})}>
-                  <em>{String(i + 4).padStart(2, '0')}</em>
-                  <div className="mt"><h4>{p.title}</h4><small>{p.kind}</small></div>
-                  <p>{p.description}</p>
-                  <span className="mtags">{p.tags.join(' · ')}</span>
-                  {p.link ? <ArrowUR /> : <span />}
-                </Tag>
-              )
-            })}
-          </div>
-        </Reveal>
-
-        <Reveal className="cta-row">
-          <div>
-            <p className="lab">Interested in collaboration?</p>
-            <h3>Let's build something great together</h3>
-          </div>
-          <a className="btn-solid" href="#contact">Get In Touch<ArrowUR /></a>
-        </Reveal>
+      </div>
+      <div
+        className="rail" ref={row} onScroll={onScroll}
+        onPointerDown={(e) => { if (e.pointerType !== 'mouse') return; drag.current = { down: true, x: e.clientX, l: row.current!.scrollLeft, moved: false } }}
+        onPointerMove={(e) => { const d = drag.current; if (!d.down) return; const dx = e.clientX - d.x; if (Math.abs(dx) > 6) d.moved = true; row.current!.scrollLeft = d.l - dx }}
+        onPointerUp={() => { drag.current.down = false }}
+        onPointerLeave={() => { drag.current.down = false }}
+      >
+        {works.map((w, i) => (
+          <article key={w.title} className="wc" onClick={() => { if (!drag.current.moved) open(i) }} tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter') open(i) }}>
+            <div className="wc-top mono"><span>{String(i + 1).padStart(2, '0')} / {String(works.length).padStart(2, '0')}</span><span>{w.kind.toUpperCase()}</span></div>
+            <div className="wc-vis"><Visual w={w} /></div>
+            <h3>{w.title}</h3>
+            <p className="wc-tags mono">{w.tags.join('  ·  ')}</p>
+            <p className="wc-d">{w.desc}</p>
+          </article>
+        ))}
+      </div>
+      <div className="wrap rail-ctl">
+        <div className="bar"><i style={{ width: 12 + prog * 88 + '%' }} /></div>
+        <div className="arrows"><button onClick={() => go(-1)} aria-label="Previous">←</button><button onClick={() => go(1)} aria-label="Next">→</button></div>
       </div>
     </section>
   )
 }
+
+export function CaseStudy({ i, close, go }: { i: number | null; close: () => void; go: (d: number) => void }) {
+  const w = i === null ? null : works[i]
+  useEffect(() => {
+    if (i === null) return
+    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') close() }
+    window.addEventListener('keydown', k)
+    return () => window.removeEventListener('keydown', k)
+  }, [i, close])
+  return (
+    <AnimatePresence>
+      {w && i !== null && (
+        <motion.div key="cs" className="cs" data-lenis-prevent initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 40 }} transition={{ duration: 0.4 }}>
+          <div className="cs-bar mono">
+            <button onClick={close}>← BACK</button>
+            <span>PROJECT {String(i + 1).padStart(2, '0')} / {String(works.length).padStart(2, '0')} &nbsp;→&nbsp; {w.title}</span>
+            <button onClick={() => go(1)}>NEXT →</button>
+          </div>
+          <div className="cs-in">
+            <p className="mono acc">{String(i + 1).padStart(2, '0')} / {w.kind.toUpperCase()}</p>
+            <h2>{w.title}</h2>
+            <div className="cs-meta">
+              {[...w.meta, ['Stack', w.tags.join('\n')]].map(([k, v]) => (<div key={k}><small className="mono">{k.toUpperCase()}</small><p>{v}</p></div>))}
+            </div>
+            {w.link && <a className="btn" href={w.link} target="_blank" rel="noopener">{(w.linkLabel ?? 'View live').toUpperCase()} ↗</a>}
+            <div className="cs-vis"><Visual w={w} big /></div>
+            <p className="cs-d">{w.desc}</p>
+            {w.points && <ul className="cs-pts">{w.points.map((p) => <li key={p}>{p}</li>)}</ul>}
+            {w.visual === 'pos' && <p className="mono cs-note">RECREATED INTERFACE WITH SAMPLE DATA. CLIENT DATA IS NEVER SHOWN.</p>}
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  )
+}
+
+/* ---------- skills ---------- */
+const Star = () => (<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M50 6C54 34 66 46 94 50C66 54 54 66 50 94C46 66 34 54 6 50C34 46 46 34 50 6Z" /></svg>)
+const Cube = () => (<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M50 10 86 30V70L50 90 14 70V30Z" /><path d="M50 50 86 30M50 50 14 30M50 50V90" /><circle cx="50" cy="10" r="3" fill="currentColor" /><circle cx="86" cy="30" r="3" fill="currentColor" /><circle cx="86" cy="70" r="3" fill="currentColor" /><circle cx="50" cy="90" r="3" fill="currentColor" /><circle cx="14" cy="70" r="3" fill="currentColor" /><circle cx="14" cy="30" r="3" fill="currentColor" /></svg>)
+const Diamonds = () => (<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M50 6 94 50 50 94 6 50Z" /><path d="M50 24 76 50 50 76 24 50Z" /><path d="M50 40 60 50 50 60 40 50Z" fill="currentColor" /></svg>)
 
 export function Skills() {
+  const ref = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'center center'] })
+  const r1 = useTransform(scrollYProgress, [0, 1], [-24, -8])
+  const r3 = useTransform(scrollYProgress, [0, 1], [24, 8])
+  const y2 = useTransform(scrollYProgress, [0, 1], [90, 0])
+  const cards = [
+    { t: 'FRONTEND', n: C.skillGroups[0].items.length, ic: <Star />, bg: 'lilac', r: r1, y: undefined },
+    { t: 'BACKEND', n: C.skillGroups[1].items.length, ic: <Cube />, bg: 'blush', r: undefined, y: y2 },
+    { t: 'DATA & CLOUD', n: C.skillGroups[2].items.length + C.skillGroups[3].items.length, ic: <Diamonds />, bg: 'butter', r: r3, y: undefined },
+  ]
   return (
-    <section className="sec bt" id="skills">
-      <div className="box">
-        <Reveal className="head mb">
-          <p className="lab">04 — Expertise</p>
-          <h2>Technologies &amp; Skills</h2>
-        </Reveal>
-        <div className="skills-grid">
-          {C.skillGroups.map((g, i) => (
-            <Reveal key={g.title} delay={i * 0.05} className="sk">
-              <div className="sk-h"><span className="ln" /><h3>{g.title}</h3></div>
-              <ul>{g.items.map((it) => (<li key={it}>{it}</li>))}</ul>
-            </Reveal>
+    <section className="sec skills" id="skills" ref={ref}>
+      <div className="wrap">
+        <p className="mono acc lab">— EXPERTISE</p>
+        <div className="pcards">
+          {cards.map((c) => (
+            <motion.div key={c.t} className={'pc ' + c.bg} style={{ rotate: c.r ?? 0, y: c.y ?? 0 }}>
+              <i className="corner a" /><i className="corner b" />
+              <div className="pc-ic">{c.ic}</div>
+              <p className="mono">{c.t}</p>
+              <small className="mono">{c.n} TOOLS</small>
+            </motion.div>
           ))}
         </div>
-        <div className="stats-row">
-          {C.stats.map((s) => (
-            <div key={s.label}>
-              <p className="num"><Counter to={s.value} suffix={s.suffix} /></p>
-              <p className="cl">{s.label}</p>
+        <div className="sk-groups">
+          {C.skillGroups.map((g) => (
+            <div key={g.title}>
+              <h3 className="mono">{g.title.toUpperCase()}</h3>
+              <div className="chips">{g.items.map((it) => <span key={it}>{it}</span>)}</div>
             </div>
           ))}
         </div>
@@ -291,22 +321,57 @@ export function Skills() {
   )
 }
 
-export function Experience() {
+/* ---------- credentials ---------- */
+export function Credentials() {
+  const cs = [
+    { t: 'Front-End Development Track', o: 'Mag Camp · Online', y: '2025 – 2026', tag: 'REACT · NEXT.JS · TS', rot: -4 },
+    { t: 'Full-Stack Developer Internship', o: 'Habib Academy · İzmir / Remote', y: '2026', tag: 'NODE · MONGODB', rot: 2 },
+    { t: 'High School Diploma', o: 'Açık Öğretim Lisesi', y: '2025', tag: 'EDUCATION', rot: -2 },
+  ]
   return (
-    <section className="sec bt" id="experience">
-      <div className="box">
-        <Reveal className="head mb">
-          <p className="lab">05 — Experience &amp; Education</p>
-          <h2>My journey</h2>
-        </Reveal>
-        <div className="xp-grid">
-          {C.experience.map((j, i) => (
-            <Reveal key={j.title} delay={i * 0.05} className="xpi">
-              <div className="sk-h"><span className="ln" /><h3>{j.period}</h3></div>
-              <h4>{j.title}</h4>
-              <p className="org">{j.org}{j.note ? ' · ' + j.note : ''}</p>
-              {j.points.length > 0 && <ul>{j.points.map((p) => <li key={p}>{p}</li>)}</ul>}
-            </Reveal>
+    <section className="sec cred" id="credentials">
+      <div className="wrap">
+        <p className="mono acc lab">— CREDENTIALS</p>
+        <h2 className="big">PROOF OF<br /><em>GROWTH.</em></h2>
+      </div>
+      <div className="wrap hang">
+        <div className="wire" />
+        {cs.map((c, i) => (
+          <motion.div key={c.t} className="pol" style={{ rotate: c.rot }} initial={{ opacity: 0, y: -50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: i * 0.15 }}>
+            <i className="clip" />
+            <div className="pol-face">
+              <small className="mono">CERTIFIED PATH</small>
+              <b>{c.t}</b>
+              <span>{c.o}</span>
+            </div>
+            <h4>{c.t}</h4>
+            <p>{c.o}</p>
+            <div className="pol-f mono"><span>{c.tag}</span><span className="acc">{c.y}</span></div>
+          </motion.div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+/* ---------- journey ---------- */
+export function Journey() {
+  const steps = [
+    { n: '01', t: 'High school diploma', s: 'Açık Öğretim Lisesi', y: '2025', d: ['Completed high school diploma.'] },
+    ...[...C.experience].slice(0, 3).reverse().map((j, i) => ({ n: '0' + (i + 2), t: j.title, s: j.org, y: j.period, d: j.points })),
+  ]
+  return (
+    <section className="sec journey" id="journey">
+      <div className="wrap">
+        <h2 className="mid">A journey shaped by what I've <em>learned, built,</em> and <em>become.</em></h2>
+        <p className="jsub">A timeline of what I learned, what challenged me, and what I built along the way.</p>
+        <div className="jgrid">
+          {steps.map((s, i) => (
+            <motion.div key={s.n} className="jn" initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-5%' }} transition={{ duration: 0.8, delay: i * 0.1 }}>
+              <div className="dia"><div className="dia-in"><em>{s.n}</em><b>{s.t}</b><small className="mono">{s.y}</small></div></div>
+              <h4>{s.s}</h4>
+              <ul>{s.d.map((p) => <li key={p}>{p}</li>)}</ul>
+            </motion.div>
           ))}
         </div>
       </div>
@@ -314,6 +379,7 @@ export function Experience() {
   )
 }
 
+/* ---------- contact + footer ---------- */
 export function Contact() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'ok' | 'err'>('idle')
   async function submit(e: FormEvent<HTMLFormElement>) {
@@ -321,44 +387,35 @@ export function Contact() {
     const f = e.currentTarget
     const d = new FormData(f)
     setStatus('sending')
+    const extra = `Topic: ${String(d.get('topic') ?? '')}\nCompany / role: ${String(d.get('company') ?? '') || '-'}\n\n`
     try {
-      await sendContactEmail({ name: String(d.get('name') ?? ''), email: String(d.get('email') ?? ''), message: String(d.get('message') ?? '') })
+      await sendContactEmail({ name: String(d.get('name') ?? ''), email: String(d.get('email') ?? ''), message: extra + String(d.get('message') ?? '') })
       setStatus('ok')
       f.reset()
     } catch {
       setStatus('err')
     }
   }
-  const info = [
-    ['Based in', 'İzmir, Türkiye'],
-    ['Open to', 'Freelance, collaborations & full-time roles'],
-    ['Available for', 'Freelance & Full-time'],
-    ['Languages', 'Arabic, Turkish & English'],
-  ]
   return (
-    <section className="sec bt" id="contact">
-      <div className="box">
-        <Reveal className="narrow5">
-          <p className="lab mb4">06 — Contact</p>
-          <h2 className="big">Let's build<br />something great.</h2>
-          <p className="para">Have a project in mind or want to collaborate? I'd love to hear from you and bring your ideas to life.</p>
-          <a className="btn-pill" href="#contact-form">GET IN TOUCH<Arrow /></a>
-        </Reveal>
-        <Reveal className="info-row">
-          {info.map(([k, v]) => (<div key={k}><span>{k}</span><p>{v}</p></div>))}
-        </Reveal>
-        <Reveal className="form-block">
-          <form id="contact-form" className="form" onSubmit={submit}>
-            <label>Name<input name="name" required placeholder="Your name" /></label>
-            <label>Email<input name="email" type="email" required placeholder="you@email.com" /></label>
-            <label className="full">Message<textarea name="message" required rows={4} placeholder="How can I help?" /></label>
-            <div className="full">
-              <button className="btn-solid" disabled={status === 'sending'}>{status === 'sending' ? 'SENDING…' : 'SEND MESSAGE'}<Arrow /></button>
-              {status === 'ok' && <p className="ok">Thank you! Your message was sent.</p>}
-              {status === 'err' && <p className="err">Could not send. Email me directly at {C.links.email}</p>}
-            </div>
-          </form>
-        </Reveal>
+    <section className="contact" id="contact">
+      <svg className="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden><path d="M0 0H1440V30C1200 100 1000 -10 720 40C440 90 240 0 0 50Z" /></svg>
+      <div className="wrap">
+        <p className="mono ct-lab">CONTACT <b>/06</b></p>
+        <h2>Let's Connect</h2>
+        <p className="ct-sub">Thank you for your interest in working together!</p>
+        <form className="form" onSubmit={submit}>
+          <p className="ff-intro">Please share the following details and I will be in touch shortly. You can also reach me at <b>{C.links.email}</b></p>
+          <label>Full name *<input name="name" required placeholder="Type your name" /></label>
+          <label>Email address *<input name="email" type="email" required placeholder="Type your email" /></label>
+          <label>Company / Role<input name="company" placeholder="Type your company (optional)" /></label>
+          <label>Topic *<select name="topic" defaultValue="Freelance project"><option>Freelance project</option><option>Full-time role</option><option>Collaboration</option><option>Other</option></select></label>
+          <label className="full">Message *<textarea name="message" required rows={4} placeholder="Type something on your mind..." /></label>
+          <div className="full ctr">
+            <button className="send" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Send Message'}</button>
+            {status === 'ok' && <p className="ok">Thank you! Your message was sent.</p>}
+            {status === 'err' && <p className="err">Could not send. Email me directly at {C.links.email}</p>}
+          </div>
+        </form>
       </div>
     </section>
   )
@@ -366,36 +423,16 @@ export function Contact() {
 
 export function Footer() {
   return (
-    <footer className="foot">
-      <div className="foot-in">
-        <div className="f1">
-          <div>
-            <p className="fname">HALA ATTAR</p>
-            <p className="ftag">Full-stack developer building modern, responsive web apps for real clients.</p>
-          </div>
-          <p className="copy d">© {new Date().getFullYear()} Hala Attar. All rights reserved.</p>
-        </div>
-        <div className="f2">
-          <p className="fh">NAVIGATION</p>
-          <ul>{nav.map(([id, l]) => (<li key={id}><a href={'#' + id}>{l}</a></li>))}</ul>
-        </div>
-        <div className="f3">
-          <div>
-            <p className="fh">CONTACT</p>
-            <ul>
-              <li><a href={'mailto:' + C.links.email}>{C.links.email}</a></li>
-              <li><a href={C.links.whatsapp} target="_blank" rel="noopener">{C.links.phone}</a></li>
-            </ul>
-          </div>
-          <div>
-            <p className="fh">SOCIAL</p>
-            <div className="soc">
-              <a href={C.links.linkedin} target="_blank" rel="noopener">LinkedIn<ArrowUR /></a>
-              <a href={C.links.github} target="_blank" rel="noopener">GitHub<ArrowUR /></a>
-            </div>
-          </div>
-        </div>
-        <p className="copy m">© {new Date().getFullYear()} Hala Attar. All rights reserved.</p>
+    <footer className="ft">
+      <div className="wrap ft-in">
+        <div><b>HALA ATTAR</b><p className="mono">FRONT-END &amp; FULL-STACK DEVELOPER · BUILT FROM SCRATCH, © {new Date().getFullYear()}</p></div>
+        <nav className="mono">
+          <a href={C.links.github} target="_blank" rel="noopener">GITHUB</a>
+          <a href={C.links.linkedin} target="_blank" rel="noopener">LINKEDIN</a>
+          <a href={C.links.whatsapp} target="_blank" rel="noopener">WHATSAPP</a>
+          <a href={C.links.cv} target="_blank" rel="noopener">RESUME / CV</a>
+        </nav>
+        <a className="mono top" href="#about">BACK TO TOP ↑</a>
       </div>
     </footer>
   )

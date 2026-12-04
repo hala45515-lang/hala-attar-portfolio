@@ -1,20 +1,36 @@
-import { Navbar, Hero, About, Work, Skills, Experience, Contact, Footer } from './components/Sections'
+import { useCallback, useEffect, useState } from 'react'
+import { Loader, Navbar, About, Work, CaseStudy, Skills, Credentials, Journey, Contact, Footer, works } from './components/Sections'
 import { useLenis } from './hooks/useLenis'
 
 export default function App() {
   useLenis()
+  const [loading, setLoading] = useState(true)
+  const [dark, setDark] = useState(() => localStorage.getItem('theme') === 'dark')
+  const [cs, setCs] = useState<number | null>(null)
+  useEffect(() => {
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+    localStorage.setItem('theme', dark ? 'dark' : 'light')
+  }, [dark])
+  useEffect(() => {
+    document.body.style.overflow = loading || cs !== null ? 'hidden' : ''
+  }, [loading, cs])
+  const done = useCallback(() => setLoading(false), [])
+  const close = useCallback(() => setCs(null), [])
+  const go = useCallback((d: number) => setCs((c) => (c === null ? c : (c + d + works.length) % works.length)), [])
   return (
     <>
-      <Navbar />
+      {loading && <Loader done={done} />}
+      <Navbar dark={dark} toggle={() => setDark(!dark)} />
       <main>
-        <Hero />
         <About />
-        <Work />
+        <Work open={setCs} />
         <Skills />
-        <Experience />
+        <Credentials />
+        <Journey />
         <Contact />
       </main>
       <Footer />
+      <CaseStudy i={cs} close={close} go={go} />
     </>
   )
 }
