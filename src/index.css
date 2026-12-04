@@ -1,6 +1,6 @@
 :root{--w9:#4a1727;--w8:#5e2236;--w7:#72304a;--w6:#8c4259;--rose:#b47e8b;--blush2:#fae3e4;--cream:#fcecec;--paper:#fdf3f1;--bg:#f3ebe4;--bg2:#fbf6f1;--ink:#2b1018;--mut:rgba(43,16,24,.62);--acc:#9a3b58;--card:#fff;--line:rgba(43,16,24,.14);--dark:#150b0f;--dot:rgba(43,16,24,.12);--lilac:#d9cdee;--blush:#f3c8d3;--butter:#f1e3a8;
 --head:'Archivo',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--ital:'Playfair Display',Georgia,serif}
-:root[data-theme=dark]{--bg:#130a0e;--bg2:#1c1015;--ink:#f6e9e6;--mut:rgba(246,233,230,.62);--acc:#e58aa4;--card:#231419;--line:rgba(246,233,230,.14);--dark:#0b0507;--dot:rgba(246,233,230,.1);--lilac:#4a3f63;--blush:#6b2f42;--butter:#6b5d2a}
+:root[data-theme=dark]{--bg:#130a0e;--bg2:#1c1015;--ink:#f6e9e6;--mut:rgba(246,233,230,.8);--acc:#e58aa4;--card:#231419;--line:rgba(246,233,230,.14);--dark:#0b0507;--dot:rgba(246,233,230,.1);--lilac:#4a3f63;--blush:#6b2f42;--butter:#6b5d2a}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}html.lenis{scroll-behavior:auto}
 body{font-family:var(--head);background:var(--bg);color:var(--ink);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background .4s,color .4s}
@@ -353,3 +353,12 @@ h2.big sup{font-family:var(--mono);font-size:.9rem;font-weight:400;vertical-alig
 :root[data-theme=dark] .hv .chips span{box-shadow:0 8px 18px -10px rgba(0,0,0,.7)}
 @media(max-width:700px){.work-head h2.big{font-size:clamp(1.5rem,8vw,2.2rem)}}
 @media(max-width:700px){.work-head h2.big{font-size:clamp(1.2rem,6.4vw,2rem)}.work-head h2.big sup{margin-left:2px;font-size:.7rem}}
+/* dark skills cards v2: deeper backgrounds, pure white heavy text */
+:root[data-theme=dark] .pc.lilac>.pc-back{background:linear-gradient(160deg,#41357a,#2a2152)}
+:root[data-theme=dark] .pc.blush>.pc-back{background:linear-gradient(160deg,#82284a,#561731)}
+:root[data-theme=dark] .pc.butter>.pc-back{background:linear-gradient(160deg,#6f5710,#4a3908)}
+:root[data-theme=dark] .pc.lilac>.pc-front{background:#41357a}:root[data-theme=dark] .pc.blush>.pc-front{background:#82284a}:root[data-theme=dark] .pc.butter>.pc-front{background:#6f5710}
+:root[data-theme=dark] .pc-back h3{color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+:root[data-theme=dark] .pc-sec li{color:#fff;font-weight:700;text-shadow:0 1px 0 rgba(0,0,0,.2)}
+:root[data-theme=dark] .pc.lilac .pc-sec small{color:#dccfff}:root[data-theme=dark] .pc.blush .pc-sec small{color:#ffd0de}:root[data-theme=dark] .pc.butter .pc-sec small{color:#ffe28a}
+:root[data-theme=dark] .pc-sec small{font-weight:800}
