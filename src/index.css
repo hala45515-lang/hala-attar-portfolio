@@ -363,3 +363,4 @@ h2.big sup{font-family:var(--mono);font-size:.9rem;font-weight:400;vertical-alig
 :root[data-theme=dark] .pc.lilac .pc-sec small{color:#dccfff}:root[data-theme=dark] .pc.blush .pc-sec small{color:#ffd0de}:root[data-theme=dark] .pc.butter .pc-sec small{color:#ffe28a}
 :root[data-theme=dark] .pc-sec small{font-weight:800}
 .pc.lilac>.pc-back,.pc.blush>.pc-back{justify-content:center}
+.gal .v-img{width:100%;aspect-ratio:16/10;height:auto;object-fit:cover;object-position:top center;display:block}
