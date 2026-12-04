@@ -12,6 +12,7 @@ export function useLenis() {
       smoothWheel: true,
       wheelMultiplier: 1.15,
       touchMultiplier: 1.5,
+      virtualScroll: ({ deltaX, deltaY }: { deltaX: number; deltaY: number }) => Math.abs(deltaX) <= Math.abs(deltaY),
     })
 
     let rafId: number

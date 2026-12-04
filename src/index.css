@@ -86,7 +86,7 @@ h2.big sup{font-family:var(--mono);font-size:.9rem;font-weight:400;vertical-alig
 /* work */
 .work-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:46px}
 .hint{display:flex;gap:14px;flex-wrap:wrap;color:var(--mut);font-size:10px}.hint b{color:var(--acc);font-weight:500}
-.rail{display:flex;gap:28px;overflow-x:auto;scroll-padding-left:max(4vw,calc((100vw - 1240px)/2));padding:10px max(4vw,calc((100vw - 1240px)/2)) 30px;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
+.rail{display:flex;gap:28px;overflow-x:auto;scroll-padding-left:max(4vw,calc((100vw - 1240px)/2));padding:10px max(4vw,calc((100vw - 1240px)/2)) 30px;scrollbar-width:none;cursor:grab;overflow-y:hidden;overscroll-behavior-x:contain;overflow-anchor:none;-webkit-overflow-scrolling:touch}
 .rail::-webkit-scrollbar{display:none}
 .wc{flex:none;width:min(760px,62vw);scroll-snap-align:start;cursor:pointer;user-select:none}
 .wc-top{display:flex;justify-content:space-between;color:var(--mut);margin-bottom:12px;font-size:10px}
