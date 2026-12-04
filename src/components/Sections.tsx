@@ -309,8 +309,8 @@ const skillCards = [
 
 function PlayCard({ c, i, p, m }: { c: (typeof skillCards)[number]; i: number; p: MotionValue<number>; m: boolean }) {
   const d = i - 1
-  const gx = m ? 0 : 330
-  const gy = m ? 236 : 0
+  const gx = m ? 0 : Math.min(390, (window.innerWidth - 400) / 2)
+  const gy = m ? 246 : 0
   const x = useTransform(p, [0, 0.22, 0.6, 1], [0, d * gx * 0.8, d * gx, d * gx])
   const y = useTransform(p, [0, 0.22, 0.6, 1], [0, d * gy * 0.85 + (d === 0 ? -8 : 10), d * gy, d * gy + (m ? 0 : [12, -8, 16][i])])
   const rz = useTransform(p, [0, 0.22, 0.6, 1], [[-2, 1, 3][i], d * 7, [-2, 0, 3][i], [-3, 0, 4][i]])
@@ -357,30 +357,38 @@ export function Skills() {
 
 /* ---------- credentials ---------- */
 export function Credentials() {
+  const [openI, setOpenI] = useState<number | null>(null)
+  const [hovI, setHovI] = useState<number | null>(null)
   const cs = [
-    { t: 'Front-End Development Track', o: 'Mag Camp · Online', y: '2025 – 2026', tag: 'REACT · NEXT.JS · TS', rot: -4 },
-    { t: 'Full-Stack Developer Internship', o: 'Habib Academy · İzmir / Remote', y: '2026', tag: 'NODE · MONGODB', rot: 2 },
-    { t: 'High School Diploma', o: 'Açık Öğretim Lisesi', y: '2025', tag: 'EDUCATION', rot: -2 },
+    { t: 'Front-End Development Track', o: 'Mag Camp · Online', y: '2025 – 2026', tag: 'REACT · NEXT.JS · TS', rot: -6, det: ['Online front-end track, 2025 – 2026', 'Focus: React, Next.js and TypeScript', 'Provider: Mag Camp'] },
+    { t: 'Full-Stack Developer Internship', o: 'Habib Academy · İzmir / Remote', y: '2026', tag: 'NODE · MONGODB', rot: 4, det: ['Built Habib Academy, the learning platform now live online', 'Stack: Node.js and MongoDB', 'İzmir / Remote, 2026'] },
+    { t: 'High School Diploma', o: 'Açık Öğretim Lisesi', y: '2025', tag: 'EDUCATION', rot: -3, det: ['Açık Öğretim Lisesi (Open Education High School)', 'Completed in 2025'] },
   ]
   return (
     <section className="sec cred" id="credentials">
       <div className="wrap">
         <p className="mono acc lab">— CREDENTIALS</p>
         <h2 className="big">PROOF OF<br /><em>GROWTH.</em></h2>
+        <p className="mono cred-hint">HOVER OR TAP A CARD TO OPEN IT</p>
       </div>
       <div className="wrap hang">
         <div className="wire" />
         {cs.map((c, i) => (
-          <motion.div key={c.t} className="pol" style={{ rotate: c.rot }} initial={{ opacity: 0, y: -50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: i * 0.15 }}>
-            <i className="clip" />
-            <div className="pol-face">
-              <small className="mono">CERTIFIED PATH</small>
-              <b>{c.t}</b>
-              <span>{c.o}</span>
+          <motion.div key={c.t} className="pol-w" initial={{ opacity: 0, y: -50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: i * 0.15 }}>
+            <div className={'pol' + (openI === i || hovI === i ? ' open' : '')} onPointerEnter={(e) => { if (e.pointerType === 'mouse') setHovI(i) }} onPointerLeave={() => setHovI(null)} style={{ ['--r' as string]: c.rot + 'deg' }} onClick={() => setOpenI(openI === i ? null : i)} tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpenI(openI === i ? null : i) } }}>
+              <i className="clip" />
+              <div className="pol-face">
+                <small className="mono">CERTIFIED PATH</small>
+                <b>{c.t}</b>
+                <span>{c.o}</span>
+              </div>
+              <div className="pol-f mono"><span>{c.tag}</span><span className="acc">{c.y}</span></div>
+              <div className="pol-fold"><div className="pol-det">
+                <small className="mono">DETAILS</small>
+                <ul>{c.det.map((d) => <li key={d}>{d}</li>)}</ul>
+              </div></div>
+              <span className="pol-open mono" aria-hidden>+</span>
             </div>
-            <h4>{c.t}</h4>
-            <p>{c.o}</p>
-            <div className="pol-f mono"><span>{c.tag}</span><span className="acc">{c.y}</span></div>
           </motion.div>
         ))}
       </div>
@@ -442,6 +450,13 @@ export function Journey() {
 }
 
 /* ---------- contact + footer ---------- */
+function useLocalTime() {
+  const f = () => new Date().toLocaleTimeString('en-GB', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit' })
+  const [t, setT] = useState(f())
+  useEffect(() => { const id = setInterval(() => setT(f()), 20000); return () => clearInterval(id) }, [])
+  return t
+}
+
 export function Contact() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'ok' | 'err'>('idle')
   async function submit(e: FormEvent<HTMLFormElement>) {
@@ -458,22 +473,43 @@ export function Contact() {
       setStatus('err')
     }
   }
+  const time = useLocalTime()
   return (
     <section className="contact" id="contact">
-      <svg className="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden><path d="M0 0H1440V30C1200 100 1000 -10 720 40C440 90 240 0 0 50Z" /></svg>
-      <div className="wrap">
-        <p className="mono ct-lab">CONTACT <b>/06</b></p>
-        <h2>Let's Connect</h2>
-        <p className="ct-sub">Thank you for your interest in working together!</p>
+      <div className="ct-glow" aria-hidden />
+      <div className="wrap ct-grid">
+        <div className="ct-l">
+          <p className="mono acc lab">— CONTACT /06</p>
+          <h2>Let's build something <em>worth shipping.</em></h2>
+          <p className="ct-sub">Freelance projects, full-time roles or a collaboration. Send a message, or tap one of the links below and I will reply as soon as I can.</p>
+          <div className="ct-avail"><b />Available for freelance projects and full-time roles</div>
+          <div className="ct-list">
+            <a className="ct-row wa" href={C.links.whatsapp} target="_blank" rel="noopener">
+              <span className="ct-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.100-.6.8-.8 1-.3.2-.6.1a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.700-1.300.1-.1 0-.3 0-.4l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.800 11.900 11.900 0 0 0 4.600 4c1.700.7 2.400.8 3.200.7a2.700 2.700 0 0 0 1.800-1.300 2.200 2.200 0 0 0 .2-1.300c-.1-.1-.3-.2-.6-.3Z" /></svg></span>
+              <span className="ct-tx"><small className="mono">WHATSAPP · TAP TO CHAT</small><b>{C.links.phone}</b></span>
+              <span className="ct-ar">→</span>
+            </a>
+            <a className="ct-row" href={'mailto:' + C.links.email}>
+              <span className="ct-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7"><rect x="3" y="5" width="18" height="14" rx="2.500" /><path d="m3.500 7 8.500 6 8.500-6" /></svg></span>
+              <span className="ct-tx"><small className="mono">EMAIL</small><b>{C.links.email}</b></span>
+              <span className="ct-ar">→</span>
+            </a>
+            <div className="ct-two">
+              <a className="ct-chip" href={C.links.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
+              <a className="ct-chip" href={C.links.github} target="_blank" rel="noopener">GitHub ↗</a>
+              <span className="ct-chip st">İzmir · {time}</span>
+            </div>
+          </div>
+        </div>
         <form className="form" onSubmit={submit}>
-          <p className="ff-intro">Please share the following details and I will be in touch shortly. You can also reach me at <b>{C.links.email}</b></p>
-          <label>Full name *<input name="name" required placeholder="Type your name" /></label>
-          <label>Email address *<input name="email" type="email" required placeholder="Type your email" /></label>
-          <label>Company / Role<input name="company" placeholder="Type your company (optional)" /></label>
+          <p className="ff-intro mono">SEND A MESSAGE</p>
+          <label>Full name *<input name="name" required placeholder="Your name" /></label>
+          <label>Email address *<input name="email" type="email" required placeholder="you@company.com" /></label>
+          <label>Company / Role<input name="company" placeholder="Optional" /></label>
           <label>Topic *<select name="topic" defaultValue="Freelance project"><option>Freelance project</option><option>Full-time role</option><option>Collaboration</option><option>Other</option></select></label>
-          <label className="full">Message *<textarea name="message" required rows={4} placeholder="Type something on your mind..." /></label>
+          <label className="full">Message *<textarea name="message" required rows={5} placeholder="Tell me about your project or role..." /></label>
           <div className="full ctr">
-            <button className="send" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Send Message'}</button>
+            <button className="send" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Send message  →'}</button>
             {status === 'ok' && <p className="ok">Thank you! Your message was sent.</p>}
             {status === 'err' && <p className="err">Could not send. Email me directly at {C.links.email}</p>}
           </div>
@@ -483,15 +519,30 @@ export function Contact() {
   )
 }
 
+const embers = Array.from({ length: 26 }, (_, i) => ({ l: (i * 37 + 11) % 100, d: 6 + ((i * 7) % 9), s: 3 + ((i * 5) % 6), dl: -((i * 13) % 14) }))
+
 export function Footer() {
+  const word = 'HALA ATTAR'.split('')
   return (
     <footer className="ft">
+      <div className="ft-fire" aria-hidden><i /><i /><i /></div>
+      <div className="ft-embers" aria-hidden>{embers.map((e, i) => <span key={i} style={{ left: e.l + '%', width: e.s, height: e.s, animationDuration: e.d + 's', animationDelay: e.dl + 's' }} />)}</div>
+      <div className="wrap ft-top">
+        <p className="mono">— THE END, FOR NOW</p>
+        <a className="ft-cta" href={C.links.whatsapp} target="_blank" rel="noopener">Got an idea? <em>Let's talk</em> <span>↗</span></a>
+      </div>
+      <motion.h2 className="ft-big" aria-label="Hala Attar" initial="h" whileInView="v" viewport={{ once: true, amount: 0.3 }} transition={{ staggerChildren: 0.05 }}>
+        {word.map((ch, i) => (
+          <motion.span key={i} aria-hidden variants={{ h: { y: '60%', opacity: 0 }, v: { y: 0, opacity: 1 } }} transition={{ duration: 0.8, ease: [0.2, 0.8, 0.2, 1] }}>{ch === ' ' ? '\u00a0' : ch}</motion.span>
+        ))}
+      </motion.h2>
       <div className="wrap ft-in">
-        <div><Logo cls="ft-lg" /><p className="mono">FRONT-END &amp; FULL-STACK DEVELOPER · BUILT FROM SCRATCH, © {new Date().getFullYear()}</p></div>
+        <div><Logo cls="ft-lg" /><p className="mono">FRONT-END &amp; FULL-STACK DEVELOPER · İZMIR · © {new Date().getFullYear()}</p></div>
         <nav className="mono">
           <a href={C.links.github} target="_blank" rel="noopener">GITHUB</a>
           <a href={C.links.linkedin} target="_blank" rel="noopener">LINKEDIN</a>
           <a href={C.links.whatsapp} target="_blank" rel="noopener">WHATSAPP</a>
+          <a href={'mailto:' + C.links.email}>EMAIL</a>
           <a href={C.links.cv} target="_blank" rel="noopener">RESUME / CV</a>
         </nav>
         <a className="mono top" href="#about">BACK TO TOP ↑</a>
