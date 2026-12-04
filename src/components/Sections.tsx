@@ -16,6 +16,7 @@ export interface Work {
   linkLabel?: string
   visual: 'pos' | 'oms' | 'habib' | 'img' | 'type'
   image?: string
+  gallery?: string[]
   points?: string[]
   meta: [string, string][]
 }
@@ -23,7 +24,7 @@ export interface Work {
 export const works: Work[] = [
   { title: "TENDO'S POS", kind: 'Restaurant POS · Live', desc: C.tendos.description, tags: C.tendos.tags, link: C.tendos.link, linkLabel: 'Open live system', visual: 'pos', points: C.tendos.highlights, meta: [['Type', 'Delivered to a restaurant client'], ['Year', '2026']] },
   { title: 'OMS GLOBAL', kind: 'Order management system', desc: C.oms.description, tags: C.oms.tags, visual: 'oms', points: C.oms.points, meta: [['Type', 'Delivered to a client'], ['Year', '2026']] },
-  { title: 'HABIB ACADEMY', kind: 'Learning management system', desc: C.habib.description, tags: C.habib.tags, link: C.habib.link, linkLabel: C.habib.linkLabel, visual: 'habib', meta: [['Type', 'Internship · Live platform'], ['Year', '2026']] },
+  { title: 'HABIB ACADEMY', kind: 'Learning management system', desc: C.habib.description, tags: C.habib.tags, link: C.habib.link, linkLabel: C.habib.linkLabel, visual: 'img', image: C.habibImage, meta: [['Type', 'Internship · Live platform'], ['Year', '2026']] },
   ...C.projects.map<Work>((p) => ({
     title: p.title.toUpperCase(),
     kind: p.kind,
@@ -33,6 +34,7 @@ export const works: Work[] = [
     linkLabel: p.link ? 'View live' : undefined,
     visual: p.image ? 'img' : 'type',
     image: p.image,
+    gallery: p.gallery,
     meta: [['Type', p.kind]],
   })),
 ]
@@ -193,6 +195,7 @@ function OmsShowcase() {
 function Visual({ w, big }: { w: Work; big?: boolean }) {
   if (w.visual === 'pos') return <div className="v-pos"><PosMock /></div>
   if (w.visual === 'oms') return big ? <OmsShowcase /> : <img className="v-img" src={C.omsTabs[0].image} alt={w.title} loading="lazy" />
+  if (big && w.gallery) return <div className="gal">{w.gallery.map((g, k) => <img key={k} className="v-img" src={g} alt={`${w.title} screen ${k + 1}`} loading="lazy" />)}</div>
   if (w.visual === 'img' && w.image) return <img className="v-img" src={w.image} alt={w.title} loading="lazy" />
   if (w.visual === 'habib') return <div className="v-type habib"><small>LEARNING MANAGEMENT SYSTEM</small><b>Habib Academy</b><span>habib-academy.tech</span></div>
   return <div className="v-type"><small>{w.kind.toUpperCase()}</small><b>{w.title.split(/[ :]/)[0]}</b></div>

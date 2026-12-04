@@ -206,3 +206,6 @@ h2.big sup{font-family:var(--mono);font-size:.9rem;font-weight:400;vertical-alig
 .pos-kpis,.pos-row{min-width:0}
 .pos-kpis>*,.pos-row>*{min-width:0}
 @media(max-width:620px){.pos-row{grid-template-columns:1fr}.pos-tabs{max-width:100%;overflow:hidden}.pos-tabs span{padding:4px 7px}.pos{grid-template-columns:90px 1fr;font-size:9px}.pos-nav{padding:5px 4px;gap:4px}.pos-brand small{display:none}.pos-kpi b{font-size:13px}}
+
+.gal{display:grid;gap:16px}.gal .v-img{border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+@media(min-width:900px){.gal{grid-template-columns:1fr 1fr}}

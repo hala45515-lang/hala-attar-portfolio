@@ -6,6 +6,14 @@ import aleppoKitchen from '../assets/images/aleppo-kitchen.jpg'
 import glowcart from '../assets/images/glowcart.jpg'
 import cozyCrochet from '../assets/images/cozy-crochet.jpg'
 import sugarBloom from '../assets/images/sugar-bloom.jpg'
+import supermarketPos from '../assets/images/supermarket-pos.jpg'
+import financeImg from '../assets/images/finance.jpg'
+import hrImg from '../assets/images/hr.jpg'
+import habibShot from '../assets/images/habib-academy.jpg'
+import itdsDashboard from '../assets/images/itds-dashboard.jpg'
+import itdsTickets from '../assets/images/itds-tickets.jpg'
+import itdsReports from '../assets/images/itds-reports.jpg'
+import itdsNew from '../assets/images/itds-newticket.jpg'
 import halaflora from '../assets/images/halaflora.jpg'
 
 export const links = {
@@ -127,6 +135,7 @@ export interface Project {
   link?: string
   linkLabel?: string
   image?: string
+  gallery?: string[]
   note?: string
 }
 
@@ -171,24 +180,29 @@ export const projects: Project[] = [
     kind: 'For a client company',
     description: 'Core HR, attendance, payroll and recruitment for a small or medium company.',
     tags: ['React', 'Express.js', 'MongoDB'],
+    image: hrImg,
   },
   {
     title: 'ITDS: IT Desk System',
     kind: 'Internal support platform',
     description: 'IT support platform with an Arabic RTL interface, built from user stories to screen-by-screen implementation.',
     tags: ['Next.js 14', 'MongoDB'],
+    image: itdsDashboard,
+    gallery: [itdsDashboard, itdsTickets, itdsNew, itdsReports],
   },
   {
     title: 'Supermarket POS',
     kind: 'Point of sale',
     description: 'Point-of-sale system for the Egyptian market, scoped and built from 43 user stories across 14 epics.',
     tags: ['POS', 'User stories'],
+    image: supermarketPos,
   },
   {
     title: 'Personal Finance System',
     kind: 'Dashboard app',
     description: 'Modules for income, expenses, accounts, cash, debts and an overview dashboard.',
     tags: ['Dashboard', 'Finance'],
+    image: financeImg,
   },
   {
     title: 'GlowCart: Makeup E-commerce',
@@ -238,18 +252,6 @@ export const projects: Project[] = [
     link: 'https://team-project-ivory-two.vercel.app/',
     image: streamvibe,
   },
-  {
-    title: 'Al-Osta',
-    kind: 'Appliance repair business site',
-    description: 'A clear, conversion-focused website for an appliance repair business.',
-    tags: ['Web', 'Business site'],
-  },
-  {
-    title: 'Personal Portfolio',
-    kind: 'This site',
-    description: 'Custom animated design with scroll reveals, smooth scrolling and a working contact form (EmailJS).',
-    tags: ['React 18', 'TypeScript', 'Vite', 'Framer Motion'],
-    link: 'https://hala-attar-portfolio.vercel.app',
-  },
 ]
 
+export const habibImage = habibShot
