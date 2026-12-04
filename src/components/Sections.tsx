@@ -19,6 +19,7 @@ export interface Work {
   gallery?: string[]
   points?: string[]
   meta: [string, string][]
+  repo?: string
 }
 
 const workOrder = ['OMS GLOBAL', "TENDO'S POS", 'HABIB ACADEMY', 'SUGAR BLOOM', 'HALAFLORA', 'COZY CROCHET', 'STREAMVIBE']
@@ -32,7 +33,8 @@ const worksRaw: Work[] = [
     desc: p.description,
     tags: p.tags,
     link: p.link,
-    linkLabel: p.link ? 'View live' : undefined,
+    linkLabel: p.link ? 'Live demo' : undefined,
+    repo: ({ 'GLOWCART: MAKEUP E-COMMERCE': 'glowup-store', HALAFLORA: 'halaflora', 'ALEPPO KITCHEN': 'Aleppo-Kitchen-with-react' } as Record<string, string>)[p.title.toUpperCase()],
     visual: p.image ? 'img' : 'type',
     image: p.image,
     gallery: p.gallery,
@@ -77,7 +79,7 @@ export function Loader({ done }: { done: () => void }) {
 }
 
 /* ---------- nav ---------- */
-export function Navbar({ dark, toggle }: { dark: boolean; toggle: () => void }) {
+export function Navbar({ dark, toggle, lang, setLang }: { dark: boolean; toggle: () => void; lang: string; setLang: (l: 'en' | 'ar' | 'tr') => void }) {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('about')
   const [time, setTime] = useState('')
@@ -107,6 +109,7 @@ export function Navbar({ dark, toggle }: { dark: boolean; toggle: () => void }) 
           {nav.map(([id, l]) => (<a key={id} href={'#' + id} className={active === id ? 'on' : ''}>{l}</a>))}
         </nav>
         <div className="nv-r">
+          <div className="lg" role="group" aria-label="Language">{(['en', 'ar', 'tr'] as const).map((l) => <button key={l} className={lang === l ? 'on' : ''} onClick={() => setLang(l)}>{l.toUpperCase()}</button>)}</div>
           <button className={'tgl' + (dark ? ' on' : '')} onClick={toggle} aria-label="Toggle dark mode"><i /></button>
           <span className="clk"><b />{time} <em>LOCAL</em></span>
           <button className={'burger' + (open ? ' open' : '')} onClick={() => setOpen(!open)} aria-label="Menu"><i /><i /></button>
@@ -115,6 +118,7 @@ export function Navbar({ dark, toggle }: { dark: boolean; toggle: () => void }) 
       <div className={'mm' + (open ? ' open' : '')}>
         {nav.map(([id, l]) => (<a key={id} href={'#' + id} onClick={() => setOpen(false)}>{l}</a>))}
         <a href={C.links.cv} target="_blank" rel="noopener">DOWNLOAD CV ↓</a>
+        <div className="lg lg-mm">{(['en', 'ar', 'tr'] as const).map((l) => <button key={l} className={lang === l ? 'on' : ''} onClick={() => { setLang(l); setOpen(false) }}>{l.toUpperCase()}</button>)}</div>
       </div>
     </header>
   )
@@ -369,7 +373,10 @@ export function CaseStudy({ i, close, go }: { i: number | null; close: () => voi
             <div className="cs-meta">
               {[...w.meta, ['Stack', w.tags.join('\n')]].map(([k, v]) => (<div key={k}><small className="mono">{k.toUpperCase()}</small><p className={k === 'Stack' && w.tags.length > 5 ? 'stk2' : undefined}>{v}</p></div>))}
             </div>
-            {w.link && <a className="btn" href={w.link} target="_blank" rel="noopener">{(w.linkLabel ?? 'View live').toUpperCase()} ↗</a>}
+            <div className="cs-btns">
+              {w.link && <a className="btn" href={w.link} target="_blank" rel="noopener">{(w.linkLabel ?? 'Live demo').toUpperCase()} ↗</a>}
+              {w.repo && <a className="btn ghost" href={'https://github.com/hala45515-lang/' + w.repo} target="_blank" rel="noopener">{'VIEW ON GITHUB'} ↗</a>}
+            </div>
             <div className="cs-vis"><Visual w={w} big /></div>
             <p className="cs-d">{w.desc}</p>
             {w.points && <ul className="cs-pts">{w.points.map((p) => <li key={p}>{p}</li>)}</ul>}
