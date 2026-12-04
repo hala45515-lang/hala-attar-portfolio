@@ -6,9 +6,11 @@ import aleppoKitchen from '../assets/images/aleppo-kitchen.jpg'
 import glowcart from '../assets/images/glowcart.jpg'
 import cozyCrochet from '../assets/images/cozy-crochet.jpg'
 import sugarBloom from '../assets/images/sugar-bloom.jpg'
-import supermarketPos from '../assets/images/supermarket-pos.jpg'
-import financeImg from '../assets/images/finance.jpg'
-import hrImg from '../assets/images/hr.jpg'
+import posSales from '../assets/images/pos-sales.jpg'
+import posReports from '../assets/images/pos-reports.jpg'
+import financeImg from '../assets/images/finance-ui.jpg'
+import hrDashboard from '../assets/images/hr-dashboard.jpg'
+import hrEmployees from '../assets/images/hr-employees.jpg'
 import habibShot from '../assets/images/habib-academy.jpg'
 import itdsDashboard from '../assets/images/itds-dashboard.jpg'
 import itdsTickets from '../assets/images/itds-tickets.jpg'
@@ -180,7 +182,8 @@ export const projects: Project[] = [
     kind: 'For a client company',
     description: 'Core HR, attendance, payroll and recruitment for a small or medium company.',
     tags: ['React', 'Express.js', 'MongoDB'],
-    image: hrImg,
+    image: hrDashboard,
+    gallery: [hrDashboard, hrEmployees],
   },
   {
     title: 'ITDS: IT Desk System',
@@ -195,7 +198,8 @@ export const projects: Project[] = [
     kind: 'Point of sale',
     description: 'Point-of-sale system for the Egyptian market, scoped and built from 43 user stories across 14 epics.',
     tags: ['POS', 'User stories'],
-    image: supermarketPos,
+    image: posSales,
+    gallery: [posSales, posReports],
   },
   {
     title: 'Personal Finance System',
