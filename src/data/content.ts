@@ -282,7 +282,7 @@ export const projects: Project[] = [
   {
     title: 'StreamVibe',
     kind: 'Streaming UI',
-    description: 'A Netflix-inspired movie streaming interface with dynamic browsing.',
+    description: 'A Netflix-inspired movie streaming interface with dynamic browsing. Available in 3 languages: Turkish, Arabic and English.',
     tags: ['React', 'Tailwind'],
     link: 'https://team-project-ivory-two.vercel.app/',
     image: streamvibe,
