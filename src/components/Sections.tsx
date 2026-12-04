@@ -273,7 +273,7 @@ function OmsShowcase() {
 
 function Visual({ w, big }: { w: Work; big?: boolean }) {
   if (w.visual === 'pos') return <div className="v-pos"><PosMock /></div>
-  if (w.visual === 'oms') return big ? <OmsShowcase /> : <img className="v-img" src={C.omsTabs[1].image} alt={w.title} loading="lazy" />
+  if (w.visual === 'oms') return big ? <><div className="gal">{C.omsGallery.map((g, k) => <img key={k} className="v-img" src={g} alt={`${w.title} screen ${k + 1}`} loading="lazy" />)}</div><div style={{ marginTop: 16 }}><OmsShowcase /></div></> : <img className="v-img" src={C.omsTabs[1].image} alt={w.title} loading="lazy" />
   if (big && w.gallery) return <div className="gal">{w.gallery.map((g, k) => <img key={k} className="v-img" src={g} alt={`${w.title} screen ${k + 1}`} loading="lazy" />)}</div>
   if (w.visual === 'img' && w.image) return <img className="v-img" src={w.image} alt={w.title} loading="lazy" />
   if (w.visual === 'habib') return <div className="v-type habib"><small>LEARNING MANAGEMENT SYSTEM</small><b>Habib Academy</b><span>habib-academy.tech</span></div>

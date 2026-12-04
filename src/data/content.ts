@@ -179,15 +179,13 @@ export const tendos = {
   highlights: ['Cashier / Admin / Accountant roles', 'Shift-closing receipts', 'Owner PWA, mobile-first', 'Arabic RTL interface'],
 }
 
+export const omsGallery = [omsReports, omsSettings, omsLangAr, omsDashAr]
+
 export const omsTabs = [
   { label: 'Login', url: 'oms / login', image: omsLogin },
   { label: 'Dashboard', url: 'oms / dashboard', image: omsDashboard },
   { label: 'Orders', url: 'oms / orders', image: omsOrders },
   { label: 'Analytics', url: 'oms / analytics', image: omsAnalytics },
-  { label: 'Reports', url: 'oms / reports', image: omsReports },
-  { label: 'Settings', url: 'oms / settings', image: omsSettings },
-  { label: 'Language', url: 'oms / settings / language', image: omsLangAr },
-  { label: 'Arabic UI', url: 'oms / dashboard (ar)', image: omsDashAr },
 ]
 
 export const oms = {
