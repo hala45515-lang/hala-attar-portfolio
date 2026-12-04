@@ -7,9 +7,9 @@ import omsSettings from '../assets/images/oms-settings.jpg'
 import omsLangAr from '../assets/images/oms-language-ar.jpg'
 import omsDashAr from '../assets/images/oms-dashboard-ar.jpg'
 import habibBoard from '../assets/images/habib-leaderboard.jpg'
+import habibLecLight from '../assets/images/habib-lectures-light.jpg'
+import habibHomeLight from '../assets/images/habib-home-light.jpg'
 import habibShot from '../assets/images/habib-academy.jpg'
-import habibDash from '../assets/images/habib-dash.jpg'
-import habibLectures from '../assets/images/habib-lectures.jpg'
 import habibSettings from '../assets/images/habib-settings.jpg'
 import sbGallery from '../assets/images/sb-gallery.jpg'
 import sbMenu from '../assets/images/sb-menu.jpg'
@@ -298,4 +298,4 @@ export const projects: Project[] = [
 ]
 
 export const habibImage = habibShot
-export const habibGallery = [habibDash, habibLectures, habibSettings, habibBoard]
+export const habibGallery = [habibLecLight, habibHomeLight, habibSettings, habibBoard]
