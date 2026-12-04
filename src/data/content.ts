@@ -2,6 +2,10 @@ import omsLogin from '../assets/images/oms-login.jpg'
 import omsDashboard from '../assets/images/oms-dash2.jpg'
 import omsOrders from '../assets/images/oms-orders2.jpg'
 import omsAnalytics from '../assets/images/oms-analytics2.jpg'
+import omsReports from '../assets/images/oms-reports.jpg'
+import omsSettings from '../assets/images/oms-settings.jpg'
+import omsLangAr from '../assets/images/oms-language-ar.jpg'
+import omsDashAr from '../assets/images/oms-dashboard-ar.jpg'
 import habibShot from '../assets/images/habib-academy.jpg'
 import habibDash from '../assets/images/habib-dash.jpg'
 import habibLectures from '../assets/images/habib-lectures.jpg'
@@ -180,13 +184,17 @@ export const omsTabs = [
   { label: 'Dashboard', url: 'oms / dashboard', image: omsDashboard },
   { label: 'Orders', url: 'oms / orders', image: omsOrders },
   { label: 'Analytics', url: 'oms / analytics', image: omsAnalytics },
+  { label: 'Reports', url: 'oms / reports', image: omsReports },
+  { label: 'Settings', url: 'oms / settings', image: omsSettings },
+  { label: 'Language', url: 'oms / settings / language', image: omsLangAr },
+  { label: 'Arabic UI', url: 'oms / dashboard (ar)', image: omsDashAr },
 ]
 
 export const oms = {
   title: 'OMS Global: Order Management System',
   kind: 'Delivered to a client',
   description:
-    'The full order lifecycle for sales and shipping teams: creation, approval stages, shipping and customer tracking from one dashboard. KPI dashboard with charts, Excel and PDF reports, and server-side role permissions (Admin / Sales).',
+    'The full order lifecycle for sales and shipping teams: creation, approval stages, shipping and customer tracking from one dashboard. KPI dashboard with charts, Excel and PDF reports, and server-side role permissions (Admin / Sales). Available in 3 languages: Turkish, Arabic and English.',
   points: ['Public tracking page with secure tokens, no login needed', 'Bulk actions and an auto-built customer database', 'Arabic (RTL), English and Turkish UI with dark / light mode'],
   tags: ['Next.js 14', 'TypeScript', 'Tailwind', 'Node.js', 'Express', 'MongoDB', 'JWT'],
 }
