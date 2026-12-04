@@ -127,7 +127,81 @@ function Float({ children, cls, d = 0 }: { children: ReactNode; cls: string; d?:
   )
 }
 
+function Bloom({ cls = '' }: { cls?: string }) {
+  const pts: string[] = []
+  for (let i = 0; i < 240; i++) { const t = (2 * Math.PI * i) / 240, r = 36 + 13 * Math.abs(Math.cos(4 * t)) ** 0.8; pts.push(`${(50 + r * Math.cos(t)).toFixed(2)},${(50 + r * Math.sin(t)).toFixed(2)}`) }
+  return <svg className={`bloom ${cls}`} viewBox="0 0 100 100" aria-hidden="true"><path d={'M' + pts.join(' L') + 'Z'} /><circle cx="50" cy="50" r="7" /></svg>
+}
+
+function HeroVariant({ v }: { v: string }) {
+  const arsenal = ['React', 'Next.js', 'TypeScript', 'Node.js', 'MongoDB', 'Tailwind CSS', 'Arabic RTL', 'Express']
+  const stats = (
+    <div className="hv-stats">
+      <div><b><Counter to={C.stats[0].value} suffix={C.stats[0].suffix} /></b><span>Systems delivered</span></div>
+      <div><b><Counter to={C.stats[1].value} suffix="+" /></b><span>Projects built</span></div>
+      <div><b><Counter to={C.stats[3].value} suffix="+" /></b><span>Technologies used</span></div>
+    </div>
+  )
+  const btns = (
+    <div className="btns">
+      <a className="btn" href={C.links.cv} target="_blank" rel="noopener">Download CV ↓</a>
+      <a className="btn ghost" href="#contact">Get in touch</a>
+    </div>
+  )
+  const appr = [['Plan first', 'User stories and epics'], ['Design screens', 'Then build screen by screen'], ['Ship and improve', 'Real clients, real feedback']]
+  const apprList = (
+    <ol className="hv-appr">{appr.map(([t, d], i) => <li key={t}><em>0{i + 1}</em><span><b>{t}</b><small>{d}</small></span></li>)}</ol>
+  )
+  const chips = <div className="chips">{arsenal.map((a) => <span key={a}>{a}</span>)}</div>
+  const head = <h2>I build <em>real web apps</em> and clean user experiences.</h2>
+  const photo = (
+    <div className="hv-arch"><img src={heroPortrait} alt="Woman in a hijab seen from behind" /></div>
+  )
+  const cap = <p className="hv-cap"><b>Hala <em>Attar</em></b><small>Full-stack developer · İzmir</small></p>
+  if (v === 'a') return (
+    <div className="wrap hvA">
+      <div className="hvA-l">
+        <p className="mono acc">// ABOUT ME</p>
+        {head}
+        <p className="lead">{C.summary}</p>
+        <p className="sub">{C.method}</p>
+        {btns}
+        {stats}
+      </div>
+      <div className="hvA-r">
+        <Bloom cls="b1" /><Bloom cls="b2" />
+        {photo}{cap}
+        <div className="hvA-card"><p className="mono acc">MY APPROACH</p>{apprList}</div>
+      </div>
+      <div className="hvA-strip"><p className="mono acc">TECH ARSENAL</p>{chips}</div>
+    </div>
+  )
+  if (v === 'b') return (
+    <div className="wrap hvB">
+      <div className="hvB-main"><p className="mono acc">// ABOUT ME</p>{head}<p className="lead">{C.summary}</p><p className="sub">{C.method}</p>{btns}<Bloom cls="b1" /></div>
+      <div className="hvB-photo">{photo}{cap}</div>
+      <div className="hvB-stats">{stats}</div>
+      <div className="hvB-appr"><p className="mono acc">MY APPROACH</p>{apprList}</div>
+      <div className="hvB-ars"><p className="mono acc">TECH ARSENAL</p>{chips}</div>
+    </div>
+  )
+  return (
+    <div className="wrap hvC">
+      <p className="mono acc hvC-eye">// ABOUT ME</p>
+      <div className="hvC-head">{head}</div>
+      <div className="hvC-mid">
+        <div className="hvC-side">{stats}</div>
+        <div className="hvC-photo"><Bloom cls="b1" /><Bloom cls="b2" />{photo}{cap}</div>
+        <div className="hvC-side hvC-r"><p className="lead">{C.summary}</p><p className="sub">{C.method}</p>{btns}</div>
+      </div>
+      <div className="hvC-low"><div className="hvC-card"><p className="mono acc">MY APPROACH</p>{apprList}</div><div className="hvC-card"><p className="mono acc">TECH ARSENAL</p>{chips}</div></div>
+    </div>
+  )
+}
+
 export function About() {
+  const hv = 'a'
+  if (hv) return <section className={`sec about hv hv-${hv}`} id="about"><div className="dots" /><HeroVariant v={hv} /><div className="wrap langline mono">LANGUAGES &nbsp;/&nbsp; {C.languages.map((l) => `${l.name.toUpperCase()} (${l.level.toUpperCase()})`).join('  ·  ')}</div></section>
   const arsenal = ['React', 'Next.js', 'TypeScript', 'Node.js', 'MongoDB', 'Tailwind CSS', 'Arabic RTL', 'Express']
   return (
     <section className="sec about" id="about">
