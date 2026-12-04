@@ -19,6 +19,9 @@ import sugarBloom from '../assets/images/sugar-bloom.jpg'
 import posSales from '../assets/images/pos-sales.jpg'
 import posReports from '../assets/images/pos-reports.jpg'
 import financeImg from '../assets/images/finance-ui.jpg'
+import finAccounts from '../assets/images/fin-accounts.jpg'
+import finBudgets from '../assets/images/fin-budgets.jpg'
+import finReports from '../assets/images/fin-reports.jpg'
 import hrDashboard from '../assets/images/hr-dashboard.jpg'
 import hrEmployees from '../assets/images/hr-employees.jpg'
 import itdsDashboard from '../assets/images/itds-dashboard.jpg'
@@ -217,6 +220,7 @@ export const projects: Project[] = [
     description: 'Modules for income, expenses, accounts, cash, debts and an overview dashboard.',
     tags: ['Dashboard', 'Finance'],
     image: financeImg,
+    gallery: [financeImg, finAccounts, finBudgets, finReports],
   },
   {
     title: 'GlowCart: Makeup E-commerce',
