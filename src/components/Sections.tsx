@@ -60,7 +60,7 @@ export function Loader({ done }: { done: () => void }) {
   return (
     <div className={'loader' + (out ? ' out' : '')} aria-hidden>
       <div className="ld-mid">
-        <h1>H A L A&nbsp;&nbsp;A T T A R</h1>
+        <h1 className="ld-ha">H<u />A</h1>
         <i style={{ transform: `scaleX(${n / 100})` }} />
         <p>FRONT-END&nbsp;&nbsp;/&nbsp;&nbsp;FULL-STACK DEVELOPER</p>
       </div>
@@ -95,7 +95,7 @@ export function Navbar({ dark, toggle }: { dark: boolean; toggle: () => void }) 
     <header className="nv">
       <motion.i className="nv-prog" style={{ scaleX: scrollYProgress }} />
       <div className="nv-in">
-        <a href="#about" className="nv-logo">HALA ATTAR<b /></a>
+        <a href="#about" className="nv-logo" aria-label="Hala Attar"><span className="ha">H<u />A</span></a>
         <nav className="nv-links">
           {nav.map(([id, l]) => (<a key={id} href={'#' + id} className={active === id ? 'on' : ''}>{l}</a>))}
         </nav>
@@ -482,7 +482,7 @@ export function Footer() {
   return (
     <footer className="ft">
       <div className="wrap ft-in">
-        <div><b>HALA ATTAR</b><p className="mono">FRONT-END &amp; FULL-STACK DEVELOPER · BUILT FROM SCRATCH, © {new Date().getFullYear()}</p></div>
+        <div><span className="ha big">H<u />A</span><p className="mono">FRONT-END &amp; FULL-STACK DEVELOPER · BUILT FROM SCRATCH, © {new Date().getFullYear()}</p></div>
         <nav className="mono">
           <a href={C.links.github} target="_blank" rel="noopener">GITHUB</a>
           <a href={C.links.linkedin} target="_blank" rel="noopener">LINKEDIN</a>
