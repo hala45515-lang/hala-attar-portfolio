@@ -207,7 +207,7 @@ export const projects: Project[] = [
     title: 'Supermarket POS',
     kind: 'Point of sale',
     description: 'Point-of-sale system for the Egyptian market, scoped and built from 43 user stories across 14 epics.',
-    tags: ['POS', 'User stories'],
+    tags: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'MongoDB', 'Node.js'],
     image: posSales,
     gallery: [posSales, posReports],
   },
