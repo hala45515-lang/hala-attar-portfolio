@@ -65,7 +65,7 @@ export const method =
   'I work methodology-first: user stories and epics, then screen design, then screen-by-screen implementation.'
 
 export const stats = [
-  { value: 2, suffix: '', label: 'Systems delivered to clients' },
+  { value: 3, suffix: '+', label: 'Projects delivered to clients' },
   { value: 15, suffix: '+', label: 'Projects built' },
   { value: 3, suffix: '', label: 'Languages spoken' },
   { value: 30, suffix: '+', label: 'Technologies used' },

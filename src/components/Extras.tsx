@@ -4,7 +4,7 @@ import * as C from '../data/content'
 
 export function Numbers() {
   const items: [number, string, string][] = [
-    [C.stats[0].value, C.stats[0].suffix, 'Systems delivered to clients'],
+    [C.stats[0].value, C.stats[0].suffix, 'Projects delivered to clients'],
     [C.stats[1].value, C.stats[1].suffix, 'Projects built'],
     [C.stats[3].value, C.stats[3].suffix, 'Technologies used'],
     [C.stats[2].value, C.stats[2].suffix, 'Languages spoken'],

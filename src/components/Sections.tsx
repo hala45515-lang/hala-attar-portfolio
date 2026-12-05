@@ -143,7 +143,7 @@ function HeroVariant({ v }: { v: string }) {
   const arsenal = ['React', 'Next.js', 'TypeScript', 'Node.js', 'MongoDB', 'Tailwind CSS', 'Arabic RTL', 'Express']
   const stats = (
     <div className="hv-stats">
-      <div><b><Counter to={C.stats[0].value} suffix={C.stats[0].suffix} /></b><span>Systems delivered</span></div>
+      <div><b><Counter to={C.stats[0].value} suffix={C.stats[0].suffix} /></b><span>Projects delivered</span></div>
       <div><b><Counter to={C.stats[1].value} suffix="+" /></b><span>Projects built</span></div>
       <div><b><Counter to={C.stats[3].value} suffix="+" /></b><span>Technologies used</span></div>
     </div>
@@ -215,7 +215,7 @@ export function About() {
       <div className="wrap about-stage">
         <Float cls="c-stats" d={0.05}>
           <div className="card stats">
-            <div><b><Counter to={C.stats[0].value} suffix={C.stats[0].suffix} /></b><span>Systems delivered</span></div>
+            <div><b><Counter to={C.stats[0].value} suffix={C.stats[0].suffix} /></b><span>Projects delivered</span></div>
             <div><b><Counter to={C.stats[1].value} suffix="+" /></b><span>Projects built</span></div>
             <div><b><Counter to={C.stats[3].value} suffix="+" /></b><span>Technologies used</span></div>
           </div>
