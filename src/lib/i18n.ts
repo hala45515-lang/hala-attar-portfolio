@@ -94,6 +94,15 @@ const rows: [string, string, string][] = [
 ['OPEN LIVE SYSTEM','فتح النظام الحي','CANLI SİSTEMİ AÇ'],['LIVE DEMO','عرض مباشر','CANLI DEMO'],['VIEW LIVE','عرض مباشر','CANLI GÖR'],['VIEW ON GITHUB','عرض على GitHub','GITHUB\'DA GÖRÜNTÜLE'],
 ['WHATSAPP ME','راسليني واتساب','WHATSAPP\'TAN YAZ'],['NUMBERS','أرقام','RAKAMLAR'],['Previous','السابق','Önceki'],['Next','التالي','Sonraki'],['Toggle dark mode','تبديل الوضع الداكن','Koyu modu aç/kapat'],
 ['@Your name','@اسمك','@Adın'],['@Optional','@اختياري','@İsteğe bağlı'],['@Tell me about your project or role...','@احكي لي عن مشروعك أو الدور...','@Projeni veya rolü anlat...'],
+['HOME','الرئيسية','ANA SAYFA'],['PROJECTS','المشاريع','PROJELER'],['ABOUT ME','نبذة عني','HAKKIMDA'],['GET IN TOUCH','تواصلي','İLETİŞİME GEÇ'],
+['Let\'s Talk ↗','خلينا نحكي ↗','Konuşalım ↗'],['FULL-STACK DEVELOPER','مطوّرة FULL-STACK','FULL-STACK GELİŞTİRİCİ'],['View My Work ↗','استكشفي أعمالي ↗','Çalışmalarımı gör ↗'],['SCROLL DOWN','مرّري للأسفل','AŞAĞI KAYDIR'],
+['Full-stack developer building modern, responsive web apps with clean code and exceptional UI/UX.','مطوّرة Full-Stack ببني تطبيقات ويب حديثة ومتجاوبة بكود نظيف وتجربة استخدام مميزة.','Temiz kod ve olağanüstü UI/UX ile modern, duyarlı web uygulamaları geliştiren full-stack geliştirici.'],
+['SKILLS & TECHNOLOGIES','المهارات والتقنيات','YETENEKLER VE TEKNOLOJİLER'],['Building interfaces with the','أبني واجهات استخدام بـ','Arayüzleri'],['right tools.','الأدوات المناسبة.','doğru araçlarla geliştiriyorum.'],
+['Fast, accessible and responsive web apps, built with modern tools and best practices.','تطبيقات ويب سريعة وسهلة الوصول ومتجاوبة، مبنية بأحدث الأدوات وأفضل الممارسات.','Modern araçlar ve en iyi uygulamalarla geliştirilen hızlı, erişilebilir ve duyarlı web uygulamaları.'],
+['Projects that are','مشاريع','Yayında ve'],['live and used.','مباشرة ومستخدمة.','kullanılan projeler.'],['Open case study ↗','افتحي تفاصيل المشروع ↗','Vaka incelemesini aç ↗'],
+['The developer','المطوّرة','İşin arkasındaki'],['behind the work.','وراء هذا الشغل.','geliştirici.'],
+['Opportunities and collaborations','الفرص والتعاون','Fırsatlar ve iş birlikleri'],['İzmir, Türkiye','إزمير، تركيا','İzmir, Türkiye'],['All rights reserved.','جميع الحقوق محفوظة.','Tüm hakları saklıdır.'],
+['The tools I build with.','الأدوات اللي ببني فيها.','Kullandığım araçlar.'],['Databases & Services','قواعد البيانات والخدمات','Veritabanları ve Servisler'],['DevOps & Tools','DevOps والأدوات','DevOps ve Araçlar'],
 ]
 export const dict: Record<string, [string, string]> = {}
 const n = (s: string) => s.replace(/\s+/g, ' ').trim().toLowerCase()
