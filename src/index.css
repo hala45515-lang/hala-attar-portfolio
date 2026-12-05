@@ -463,4 +463,4 @@ html,body{overflow-x:clip}.journey{overflow-x:clip}
 .lgm-d button.on{background:var(--acc);color:#fff}
 @media(max-width:700px){.lgm{display:block}}
 :root[lang=ar] .lgm-d{direction:ltr}
-:root[lang=ar] .lgm-d{right:auto;left:0}
+@media(max-width:700px){:root[lang=ar] .nv-r .burger{order:0}:root[lang=ar] .nv-r .tgl{order:1}:root[lang=ar] .nv-r .lgm{order:2}:root[lang=ar] .lgm-d{right:auto;left:0}}
