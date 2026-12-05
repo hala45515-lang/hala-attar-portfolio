@@ -454,3 +454,12 @@ html,body{overflow-x:clip}.journey{overflow-x:clip}
 /* logo vs language toggle class collision */
 .lg.lg-a{display:inline-flex;gap:0;border:0;border-radius:0;padding:0}
 .ld-mid h1.ld-ha{display:flex;justify-content:center}
+/* mobile language button */
+.lgm{display:none;position:relative}
+.lgm-b{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.lgm-d{position:absolute;top:calc(100% + 8px);right:0;display:none;flex-direction:column;min-width:72px;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--bg);box-shadow:0 12px 30px -10px rgba(43,16,24,.45);z-index:95}
+.lgm.open .lgm-d{display:flex}
+.lgm-d button{font:500 .8rem/1 'JetBrains Mono',monospace;letter-spacing:.08em;padding:11px 14px;border-radius:9px;color:var(--ink);text-align:center;background:none;border:0;cursor:pointer}
+.lgm-d button.on{background:var(--acc);color:#fff}
+@media(max-width:700px){.lgm{display:block}}
+:root[lang=ar] .lgm-d{direction:ltr}

@@ -81,6 +81,7 @@ export function Loader({ done }: { done: () => void }) {
 /* ---------- nav ---------- */
 export function Navbar({ dark, toggle, lang, setLang }: { dark: boolean; toggle: () => void; lang: string; setLang: (l: 'en' | 'ar' | 'tr') => void }) {
   const [open, setOpen] = useState(false)
+  const [lgOpen, setLgOpen] = useState(false)
   const [active, setActive] = useState('about')
   const [time, setTime] = useState('')
   const { scrollYProgress } = useScroll()
@@ -110,6 +111,12 @@ export function Navbar({ dark, toggle, lang, setLang }: { dark: boolean; toggle:
         </nav>
         <div className="nv-r">
           <div className="lg" role="group" aria-label="Language">{(['en', 'ar', 'tr'] as const).map((l) => <button key={l} className={lang === l ? 'on' : ''} onClick={() => setLang(l)}>{l.toUpperCase()}</button>)}</div>
+          <div className={'lgm' + (lgOpen ? ' open' : '')}>
+            <button className="lgm-b" onClick={() => setLgOpen(!lgOpen)} aria-label="Language" aria-expanded={lgOpen}>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>
+            </button>
+            <div className="lgm-d" role="menu">{(['en', 'ar', 'tr'] as const).map((l) => <button key={l} role="menuitem" className={lang === l ? 'on' : ''} onClick={() => { setLang(l); setLgOpen(false) }}>{l.toUpperCase()}</button>)}</div>
+          </div>
           <button className={'tgl' + (dark ? ' on' : '')} onClick={toggle} aria-label="Toggle dark mode"><i /></button>
           <span className="clk"><b />{time} <em>LOCAL</em></span>
           <button className={'burger' + (open ? ' open' : '')} onClick={() => setOpen(!open)} aria-label="Menu"><i /><i /></button>
