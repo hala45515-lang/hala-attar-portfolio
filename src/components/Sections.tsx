@@ -423,18 +423,26 @@ const skillCards = [
   { t: 'DATA, CLOUD & TOOLS', bg: 'butter', ic: <Diamonds />, sections: [2, 3, 4].map((k) => ({ h: C.skillGroups[k].title, items: C.skillGroups[k].items })) },
 ]
 
+const mobileHeights = () => {
+  const a = window.innerHeight < 740 ? 128 : 160
+  const c = Math.max(250, Math.min(300, window.innerHeight - 118 - 84 - 2 * a - 24))
+  return [a, a, c]
+}
+
 function PlayCard({ c, i, p, m }: { c: (typeof skillCards)[number]; i: number; p: MotionValue<number>; m: boolean }) {
-  const d = i - 1
+  const d = m ? i : i - 1
   const gx = m ? 0 : Math.min(390, (window.innerWidth - 400) / 2)
-  const gy = m ? 244 : 0
+  const mh = m ? mobileHeights() : [0, 0, 0]
+  const gy = m ? 12 : 0
   const x = useTransform(p, [0, 0.22, 0.6, 1], [0, d * gx * 0.8, d * gx, d * gx])
-  const y = useTransform(p, [0, 0.22, 0.6, 1], [0, d * gy * 0.85 + (d === 0 ? -8 : 10), d * gy, d * gy + (m ? 0 : [12, -8, 16][i])])
-  const rz = useTransform(p, [0, 0.22, 0.6, 1], [[-2, 1, 3][i], d * 7, [-2, 0, 3][i], [-3, 0, 4][i]])
+  const off = m ? mh.slice(0, i).reduce((t, v) => t + v + gy, 0) : d * gy
+  const y = useTransform(p, [0, 0.22, 0.6, 1], [0, off * 0.85 + (m ? 0 : d === 0 ? -8 : 10), off, off + (m ? 0 : [12, -8, 16][i])])
+  const rz = useTransform(p, [0, 0.22, 0.6, 1], [[-2, 1, 3][i], m ? 0 : d * 7, m ? 0 : [-2, 0, 3][i], m ? 0 : [-3, 0, 4][i]])
   const ry = useTransform(p, [0, 0.22, 0.6, 1], [0, m ? 0 : -d * 24, 180, 180])
   const rx = useTransform(p, [0, 0.22, 0.6], [0, m ? -d * 14 : 0, 0])
   const sc = useTransform(p, [0, 0.22, 1], [0.96, 1, 1])
   return (
-    <motion.div className={'pc ' + c.bg} style={{ x, y, rotateZ: rz, rotateY: ry, rotateX: rx, scale: sc, zIndex: 3 - i }}>
+    <motion.div className={'pc ' + c.bg} style={{ x, y, rotateZ: rz, rotateY: ry, rotateX: rx, scale: sc, zIndex: 3 - i, ...(m ? { height: mh[i], bottom: 'auto' } : {}) }}>
       <div className="pc-front">
         <span className="pc-corner tl">{c.ic}</span>
         <span className="pc-corner br">{c.ic}</span>
@@ -463,7 +471,7 @@ export function Skills() {
     <section className="skills" id="skills" ref={ref}>
       <div className="sk-stick">
         <p className="mono acc lab sk-lab">— EXPERTISE</p>
-        <div className="pcards">
+        <div className="pcards" style={m ? { height: mobileHeights()[0] } : undefined}>
           {skillCards.map((c, i) => <PlayCard key={c.t} c={c} i={i} p={scrollYProgress} m={m} />)}
         </div>
       </div>
@@ -573,16 +581,33 @@ function useLocalTime() {
   return t
 }
 
+const NAME_RE = /^[\p{L}\p{M}][\p{L}\p{M} .'’-]*$/u
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/
+function validateContact(name: string, email: string, message: string) {
+  const errs: Record<string, string> = {}
+  const n = name.trim()
+  if (n.length < 2 || !NAME_RE.test(n) || /\d/.test(n)) errs.name = 'Please enter your real name (letters only).'
+  if (!EMAIL_RE.test(email.trim())) errs.email = 'Please enter a valid email address.'
+  const m = message.trim()
+  if (m.length < 15 || (m.match(/\p{L}/gu) ?? []).length < 8) errs.message = 'Please write a real message (at least 15 characters).'
+  return errs
+}
+
 export function Contact() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'ok' | 'err'>('idle')
+  const [errs, setErrs] = useState<Record<string, string>>({})
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const f = e.currentTarget
     const d = new FormData(f)
+    if (String(d.get('website') ?? '')) return
+    const v = validateContact(String(d.get('name') ?? ''), String(d.get('email') ?? ''), String(d.get('message') ?? ''))
+    setErrs(v)
+    if (Object.keys(v).length) { setStatus('idle'); f.querySelector<HTMLElement>(`[name="${Object.keys(v)[0]}"]`)?.focus(); return }
     setStatus('sending')
     const extra = `Topic: ${String(d.get('topic') ?? '')}\nCompany / role: ${String(d.get('company') ?? '') || '-'}\n\n`
     try {
-      await sendContactEmail({ name: String(d.get('name') ?? ''), email: String(d.get('email') ?? ''), message: extra + String(d.get('message') ?? '') })
+      await sendContactEmail({ name: String(d.get('name') ?? '').trim(), email: String(d.get('email') ?? '').trim(), message: extra + String(d.get('message') ?? '').trim() })
       setStatus('ok')
       f.reset()
     } catch {
@@ -617,13 +642,14 @@ export function Contact() {
             </div>
           </div>
         </div>
-        <form className="form" onSubmit={submit}>
+        <form className="form" onSubmit={submit} noValidate>
           <p className="ff-intro mono">SEND A MESSAGE</p>
-          <label>Full name *<input name="name" required placeholder="Your name" /></label>
-          <label>Email address *<input name="email" type="email" required placeholder="you@company.com" /></label>
+          <label>Full name *<input name="name" required autoComplete="name" aria-invalid={!!errs.name} placeholder="Your name" />{errs.name && <span className="fe">{errs.name}</span>}</label>
+          <label>Email address *<input name="email" type="email" required autoComplete="email" aria-invalid={!!errs.email} placeholder="you@company.com" />{errs.email && <span className="fe">{errs.email}</span>}</label>
           <label>Company / Role<input name="company" placeholder="Optional" /></label>
           <Select name="topic" label="Topic *" options={['Freelance project', 'Full-time role', 'Collaboration', 'Other']} />
-          <label className="full">Message *<textarea name="message" required rows={5} placeholder="Tell me about your project or role..." /></label>
+          <label className="full">Message *<textarea name="message" required rows={5} aria-invalid={!!errs.message} placeholder="Tell me about your project or role..." />{errs.message && <span className="fe">{errs.message}</span>}</label>
+          <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
           <div className="full ctr">
             <button className="send" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Send message  →'}</button>
             {status === 'ok' && <p className="ok">Thank you! Your message was sent.</p>}
@@ -653,7 +679,7 @@ export function Footer() {
           <a href={C.links.linkedin} target="_blank" rel="noopener">LINKEDIN</a>
           <a href={C.links.whatsapp} target="_blank" rel="noopener">WHATSAPP</a>
           <a href={'mailto:' + C.links.email}>EMAIL</a>
-          <a href={C.links.cv} target="_blank" rel="noopener">RESUME / CV</a>
+          <a className="ft-cv" href={C.links.cv} target="_blank" rel="noopener">RESUME / CV</a>
         </nav>
         <a className="mono top" href="#about">BACK TO TOP ↑</a>
       </div>

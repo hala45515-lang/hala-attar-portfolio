@@ -79,6 +79,7 @@ const rows: [string, string, string][] = [
 ['WHATSAPP · TAP TO CHAT','واتساب · اضغطي للمحادثة','WHATSAPP · SOHBET İÇİN DOKUN'],['EMAIL','البريد الإلكتروني','E-POSTA'],['İzmir ·','إزمير ·','İzmir ·'],
 ['SEND A MESSAGE','ابعتي رسالة','MESAJ GÖNDER'],['Full name *','الاسم الكامل *','Ad soyad *'],['Email address *','البريد الإلكتروني *','E-posta adresi *'],['Company / Role','الشركة / الدور','Şirket / Rol'],['Topic *','الموضوع *','Konu *'],
 ['Freelance project','مشروع حر','Serbest proje'],['Full-time role','وظيفة دوام كامل','Tam zamanlı rol'],['Collaboration','تعاون','İş birliği'],['Other','أخرى','Diğer'],['Message *','الرسالة *','Mesaj *'],
+['Please enter your real name (letters only).','اكتبي اسمك الحقيقي (حروف فقط).','Lütfen gerçek adınızı yazın (yalnızca harf).'],['Please enter a valid email address.','اكتبي بريد إلكتروني صحيح.','Lütfen geçerli bir e-posta adresi girin.'],['Please write a real message (at least 15 characters).','اكتبي رسالة حقيقية (15 حرف على الأقل).','Lütfen gerçek bir mesaj yazın (en az 15 karakter).'],
 ['Send message →','إرسال الرسالة →','Mesajı gönder →'],['Sending…','جاري الإرسال…','Gönderiliyor…'],['Thank you! Your message was sent.','شكراً! تم إرسال رسالتك.','Teşekkürler! Mesajın gönderildi.'],
 ['— THE END, FOR NOW','— النهاية، حالياً','— ŞİMDİLİK SON'],['Got an idea?','عندك فكرة؟','Aklında bir fikir mi var?'],["Let's talk",'خلّينا نحكي','Konuşalım'],
 ['FRONT-END & FULL-STACK DEVELOPER · İZMIR · ©','مطوّرة Front-End وFull-Stack · إزمير · ©','FRONT-END VE FULL-STACK GELİŞTİRİCİ · İZMİR · ©'],
