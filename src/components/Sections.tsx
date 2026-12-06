@@ -304,15 +304,23 @@ export function Work({ open }: { open: (i: number) => void }) {
   const go = (dir: number) => row.current?.scrollBy({ left: dir * Math.min(900, window.innerWidth * 0.8), behavior: 'smooth' })
   const drag = useRef({ down: false, x: 0, l: 0, moved: false })
   const hold = useRef(false)
+  const seen = useRef(false)
+  useEffect(() => {
+    const el = row.current
+    if (!el) return
+    const io = new IntersectionObserver(([e]) => { seen.current = e.intersectionRatio >= 0.6 }, { threshold: [0, 0.6, 1] })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     let raf = 0, dir = 1, pos = 0, last = performance.now(), pause = 0
     const tick = (now: number) => {
       const el = row.current, dt = Math.min(50, now - last); last = now
-      if (el && !hold.current && !document.body.classList.contains('cs-open') && now > pause) {
+      if (el && seen.current && !hold.current && !document.body.classList.contains('cs-open') && now > pause) {
         const max = el.scrollWidth - el.clientWidth
         if (Math.abs(el.scrollLeft - pos) > 2) pos = el.scrollLeft
-        pos += dir * 0.028 * dt
+        pos += dir * 0.011 * dt
         if (pos >= max) { pos = max; dir = -1; pause = now + 1500 }
         if (pos <= 0) { pos = 0; dir = 1; pause = now + 1500 }
         el.scrollLeft = pos

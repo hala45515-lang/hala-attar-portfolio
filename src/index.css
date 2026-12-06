@@ -464,3 +464,6 @@ html,body{overflow-x:clip}.journey{overflow-x:clip}
 @media(max-width:700px){.lgm{display:block}}
 :root[lang=ar] .lgm-d{direction:ltr}
 @media(max-width:700px){:root[lang=ar] .nv-r .burger{order:0}:root[lang=ar] .nv-r .tgl{order:1}:root[lang=ar] .nv-r .lgm{order:2}:root[lang=ar] .lgm-d{right:auto;left:0}}
+:root[lang=ar] .rail-ctl{direction:ltr}
+:root[lang=ar] .lab{direction:rtl;text-align:right}
+:root[lang=ar] .sk-lab{left:auto;right:4vw}

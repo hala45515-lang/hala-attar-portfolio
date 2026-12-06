@@ -123,7 +123,7 @@ export const experience: Job[] = [
     org: 'Remote',
     period: '2026 – Present',
     points: [
-      'OMS Global: order management system delivered to a client (Next.js 14, TypeScript, Node.js, MongoDB).',
+      "OMS Global (order management system) and TENDO'S (restaurant POS system), both delivered to clients.",
       'TENDO\'S: restaurant management and POS system, delivered and live on a Hostinger VPS with its own domain.',
       'Arabic (RTL), English and Turkish interfaces with dark and light modes.',
     ],
