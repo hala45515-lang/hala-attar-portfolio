@@ -544,7 +544,7 @@ export function Journey() {
   ]
   const side = m ? 250 : 420
   const h = side * 0.7071
-  const R = h * 1.75, D = h * 1.4
+  const R = h * 1.3125, D = h * 1.05
   const pos: [number, number][] = [[0, 0], [R, D], [0, 2 * D], [-R, D]]
   const cx = useTransform(scrollYProgress, [0, 1 / 3, 2 / 3, 1], pos.map((q) => -q[0]))
   const cy = useTransform(scrollYProgress, [0, 1 / 3, 2 / 3, 1], pos.map((q) => -q[1]))
