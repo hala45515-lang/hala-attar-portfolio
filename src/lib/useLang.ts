@@ -6,6 +6,14 @@ type S = { o: string; s: string }
 const txt = new WeakMap<Node, S>()
 const ATTRS = ['placeholder', 'aria-label']
 
+// Per-language CV downloads: TR gets the Turkish CV, EN and AR keep the English one.
+const CV_HREFS: Record<Lang, string> = {
+  en: '/Hala-Attar-CV-English.pdf',
+  ar: '/Hala-Attar-CV-English.pdf',
+  tr: '/Hala-Attar-CV-Turkish.pdf',
+}
+const isCvLink = (a: Element) => /Hala-Attar-CV-(English|Turkish)\.pdf$/.test(a.getAttribute('href') ?? '')
+
 export function useLang(lang: Lang) {
   useEffect(() => {
     const root = document.documentElement
@@ -39,8 +47,15 @@ export function useLang(lang: Lang) {
         el.setAttribute(ok, o); el.setAttribute('data-s-' + a, t)
       }
     }
+    const doCv = (r: Node) => {
+      if (r.nodeType !== 1) return
+      const el = r as Element
+      if (el instanceof HTMLAnchorElement && isCvLink(el)) el.setAttribute('href', CV_HREFS[lang])
+      el.querySelectorAll('a[href*="Hala-Attar-CV-"]').forEach((a) => { if (isCvLink(a)) a.setAttribute('href', CV_HREFS[lang]) })
+    }
     const run = (r: Node) => {
       busy = true
+      doCv(r)
       if (r.nodeType === 3) doText(r)
       else {
         const w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT)
